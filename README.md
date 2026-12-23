@@ -93,6 +93,42 @@ Useful playbook references: layout techniques (pp. 5–11), technique selection 
 
 The unreleased Google AI Studio website ZIP is reference material only. Preserve it untouched; selectively evaluate reusable ideas, assets, and interactions. Do not use it as the production codebase or overwrite it.
 
+## Responsive and cross-device experience
+
+The website must deliver a polished, usable experience across current phones, tablets, laptops, desktops, and large displays. Responsive design is a core acceptance requirement, not a later polish task.
+
+### Device and viewport coverage
+
+- Support narrow phones from approximately 320 CSS px wide, common phones around 360–430 px, tablets in portrait and landscape, laptops, desktop monitors, and ultrawide displays.
+- Use fluid layouts, CSS Grid/Flexbox, relative units, and content-driven breakpoints rather than designing for a few fixed device models.
+- Establish and document project breakpoints based on content needs; do not assume one breakpoint system fits every component.
+- Prevent horizontal overflow, clipped content, overlapping controls, and unreadably long text at every supported width.
+- Respect safe-area insets on notched phones and ensure layouts work in portrait and landscape orientations.
+
+### Interaction and accessibility across devices
+
+- Make all navigation, menus, galleries, forms, and key actions work with touch, mouse, keyboard, and assistive technologies.
+- Never make essential information or actions hover-only. Provide tap and keyboard alternatives.
+- Use comfortably sized touch targets (aim for at least 44 × 44 CSS px where practical) with adequate spacing.
+- Support visible keyboard focus, semantic structure, accessible names, sufficient contrast, and reduced-motion preferences.
+- Ensure typography, spacing, buttons, and form controls scale sensibly without requiring pinch-zoom.
+- Use responsive navigation appropriate to available space, while keeping primary contact and enquiry actions easy to find.
+
+### Performance and media
+
+- Use responsive images with appropriate sizes and modern formats; avoid downloading desktop-sized media on small screens.
+- Lazy-load below-the-fold media where appropriate and reserve layout space to prevent layout shifts.
+- Keep animation purposeful and adapt or reduce it on low-powered devices and when reduced motion is requested.
+- Test font loading, video behaviour, and image crops on real mobile-sized viewports and slower connections.
+- Maintain good Core Web Vitals and avoid unnecessary client-side JavaScript.
+
+### Responsive quality assurance
+
+- Validate representative widths including 320, 360, 390, 430, 768, 1024, 1280, 1440, and 1920 CSS px, plus intermediate widths.
+- Test both orientations on phones and tablets, browser zoom, keyboard-only navigation, touch interaction, and reduced-motion settings.
+- Use Playwright for automated viewport and critical-flow checks, supplemented by manual testing in real browsers and at least one physical phone.
+- No page is complete until its layout, content hierarchy, navigation, forms, and interactions have been checked across phone, tablet, laptop, desktop, and large-screen layouts.
+
 ## Project continuity
 
 Before starting, read [START_HERE.md](START_HERE.md). At the end of each work session, update [NEXT_TASK.md](NEXT_TASK.md) so work can resume without reconstructing the whole conversation.
