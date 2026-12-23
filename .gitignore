@@ -1,0 +1,25 @@
+# Dependencies and generated build output
+/node_modules
+/.pnp
+.pnp.*
+/.next/
+/out/
+/build/
+/dist/
+/storage/
+
+# Local environment files
+.env*
+!.env.example
+
+# Hosting and tooling
+.vercel
+.turbo
+*.tsbuildinfo
+next-env.d.ts
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

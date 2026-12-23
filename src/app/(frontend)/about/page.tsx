@@ -1,0 +1,56 @@
+import { Compass } from "lucide-react";
+import { Container } from "@/components/shared/container";
+import { ResumeCTA } from "@/components/shared/resume-cta";
+import { pageMetadata } from "@/lib/metadata";
+import { getPublicResume, getWebsiteSettings } from "@/lib/payload-data";
+
+export const metadata = pageMetadata(
+  "About Dharsan ‘Shade’",
+  "Meet Dharsan Arunkumar V P — Shade — and explore the ideas connecting his professional and personal creative practice.",
+  "/about",
+);
+
+const method = [
+  ["S", "Study", "Understand the people, context and systems around an idea."],
+  ["H", "Hypothesize", "Find the meaningful problem and the opportunity within it."],
+  ["A", "Architect", "Give information, experience and solutions a clear structure."],
+  ["D", "Design & Develop", "Shape and build the work with intention."],
+  ["E", "Evaluate", "Reflect on what works and what can be made better."],
+] as const;
+
+export default async function AboutPage() {
+  const [settings, resume] = await Promise.all([getWebsiteSettings(), getPublicResume()]);
+  const biography = settings?.about?.biography?.trim();
+  const philosophy = settings?.about?.creativePhilosophy?.trim();
+  return (
+    <main id="main-content" className="page-main about-page">
+      <Container>
+        <header className="page-intro about-page__intro">
+          <p className="eyebrow"><span className="eyebrow-dot" /> A PERSON IN PRACTICE <span className="eyebrow-divider">/</span> 02</p>
+          <h1>One practice,<br /><em>many ways to make.</em></h1>
+          <div className="page-intro__bottom">
+            <p>{biography || "I’m Dharsan Arunkumar V P, known professionally as Shade. I work across creative strategy, product design and technology—and keep a parallel space for music, visual art and personal experiments."}</p>
+            <div className="about-page__portrait" aria-label="Portrait pending; no portrait image has been supplied"><span>S</span><small>Portrait to be added</small></div>
+          </div>
+        </header>
+        <section className="about-story page-section" aria-labelledby="about-story-title">
+          <div className="about-story__mark" aria-hidden="true"><Compass size={30} strokeWidth={0.8} /></div>
+          <div>
+            <p className="eyebrow">A CREATIVE POINT OF VIEW</p>
+            <h2 id="about-story-title">Curiosity is the common thread.</h2>
+            <p>{philosophy || "Some ideas ask for clarity, structure and a useful outcome. Others need room to explore. This practice makes space for both: considered work for people and businesses, and personal creative expression that keeps asking new questions."}</p>
+            <p>The Artist and The Venture are two connected worlds, not separate identities. They share an interest in how ideas become experiences.</p>
+          </div>
+        </section>
+        <section className="method-section page-section" aria-labelledby="method-title">
+          <div className="method-section__heading"><p className="eyebrow">A WAY OF WORKING</p><h2 id="method-title">The S.H.A.D.E. method</h2><p>A simple framework for moving from questions to considered work.</p></div>
+          <ol className="method-list">{method.map(([letter, title, description]) => <li key={letter}><span>{letter}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
+        </section>
+        <section className="about-resume" aria-labelledby="about-resume-title">
+          <div><p className="eyebrow">PROFESSIONAL PROFILE</p><h2 id="about-resume-title">More details, in time.</h2><p>Verified experience and a résumé will be added when the approved materials are ready.</p></div>
+          <ResumeCTA document={resume} />
+        </section>
+      </Container>
+    </main>
+  );
+}
