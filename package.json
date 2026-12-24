@@ -19,7 +19,8 @@
     "payload:migrate": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate",
     "payload:migrate:create": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate:create",
     "payload:migrate:status": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate:status",
-    "payload:create-owner": "tsx scripts/create-owner.ts"
+    "payload:create-owner": "tsx scripts/create-owner.ts",
+    "sync:resume": "node scripts/sync-resume.mjs"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.91.0",
