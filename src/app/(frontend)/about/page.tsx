@@ -1,4 +1,4 @@
-import { Compass } from "lucide-react";
+import { Compass, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { ResumeCTA } from "@/components/shared/resume-cta";
 import { pageMetadata } from "@/lib/metadata";
@@ -6,7 +6,7 @@ import { getPublicResume, getWebsiteSettings } from "@/lib/payload-data";
 
 export const metadata = pageMetadata(
   "About Dharsan ‘Shade’",
-  "Meet Dharsan Arunkumar V P — Shade — and explore the ideas connecting his professional and personal creative practice.",
+  "Meet Dharsan Arunkumar V P — graphic designer, digital artist and creative strategist.",
   "/about",
 );
 
@@ -26,20 +26,24 @@ export default async function AboutPage() {
     <main id="main-content" className="page-main about-page">
       <Container>
         <header className="page-intro about-page__intro">
-          <p className="eyebrow"><span className="eyebrow-dot" /> A PERSON IN PRACTICE <span className="eyebrow-divider">/</span> 02</p>
-          <h1>One practice,<br /><em>many ways to make.</em></h1>
+          <p className="eyebrow"><span className="eyebrow-dot" /> ABOUT THE CREATIVE <span className="eyebrow-divider">/</span> SHADE</p>
+          <h1>Design is how<br /><em>ideas become visible.</em></h1>
           <div className="page-intro__bottom">
-            <p>{biography || "I’m Dharsan Arunkumar V P, known professionally as Shade. I work across creative strategy, product design and technology—and keep a parallel space for music, visual art and personal experiments."}</p>
-            <div className="about-page__portrait" aria-label="Portrait pending; no portrait image has been supplied"><span>S</span><small>Portrait to be added</small></div>
+            <p>{biography || "I’m Dharsan Arunkumar V P, known professionally as Shade — a graphic designer, digital artist and creative strategist. My work spans visual identity, advertising creatives, campaigns, publications and digital experiences, with a parallel practice in music and original artwork."}</p>
+            <div className="about-page__portrait" aria-label="Portrait pending; personal portrait asset has not yet been added to the repository"><span>S</span><small>Portrait to be added</small></div>
           </div>
         </header>
         <section className="about-story page-section" aria-labelledby="about-story-title">
           <div className="about-story__mark" aria-hidden="true"><Compass size={30} strokeWidth={0.8} /></div>
           <div>
             <p className="eyebrow">A CREATIVE POINT OF VIEW</p>
-            <h2 id="about-story-title">Curiosity is the common thread.</h2>
-            <p>{philosophy || "Some ideas ask for clarity, structure and a useful outcome. Others need room to explore. This practice makes space for both: considered work for people and businesses, and personal creative expression that keeps asking new questions."}</p>
-            <p>The Artist and The Venture are two connected worlds, not separate identities. They share an interest in how ideas become experiences.</p>
+            <h2 id="about-story-title">Concept, craft and communication.</h2>
+            <p>{philosophy || "I’m interested in the point where a clear idea meets a strong visual language. Whether it is a brand identity, a campaign, an editorial piece or a digital product, the work should communicate with intention and feel considered in every detail."}</p>
+            <p>Alongside independent work through Shade Studios, I have contributed to creative teams and publications through Rotaract, including district-level creative work and club communications.</p>
+            <div className="about-social-links">
+              <a className="text-link" href="https://www.instagram.com/designsdak/" target="_blank" rel="noreferrer">Professional design work <ArrowUpRight size={14} aria-hidden="true" /></a>
+              <a className="text-link" href="https://www.instagram.com/thememorywell/" target="_blank" rel="noreferrer">Digital artwork · The Memory Well <ArrowUpRight size={14} aria-hidden="true" /></a>
+            </div>
           </div>
         </section>
         <section className="method-section page-section" aria-labelledby="method-title">
@@ -47,7 +51,7 @@ export default async function AboutPage() {
           <ol className="method-list">{method.map(([letter, title, description]) => <li key={letter}><span>{letter}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
         </section>
         <section className="about-resume" aria-labelledby="about-resume-title">
-          <div><p className="eyebrow">PROFESSIONAL PROFILE</p><h2 id="about-resume-title">The current résumé.</h2><p>Experience, education and practice details are in the PDF.</p></div>
+          <div><p className="eyebrow">PROFESSIONAL PROFILE</p><h2 id="about-resume-title">Experience & credentials.</h2><p>Explore selected work here, or download the résumé for a concise overview of experience and education.</p></div>
           <ResumeCTA document={resume} />
         </section>
       </Container>
