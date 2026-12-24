@@ -1,0 +1,56 @@
+{
+  "name": "shade-studios-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "payload": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc",
+    "payload:types": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc generate:types",
+    "payload:importmap": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc generate:importmap",
+    "payload:migrate": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate",
+    "payload:migrate:create": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate:create",
+    "payload:migrate:status": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate:status",
+    "payload:create-owner": "tsx scripts/create-owner.ts",
+    "sync:resume": "node scripts/sync-resume.mjs"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.91.0",
+    "@payloadcms/next": "3.91.0",
+    "@payloadcms/richtext-lexical": "3.91.0",
+    "@payloadcms/storage-s3": "3.91.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@react-three/fiber": "9.8.2",
+    "cross-env": "10.1.0",
+    "dotenv": "17.2.3",
+    "graphql": "16.15.0",
+    "lucide-react": "1.96.0",
+    "motion": "15.0.3",
+    "next": "16.5.3",
+    "payload": "3.91.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/three": "0.188.0",
+    "@swc-node/register": "1.12.1",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

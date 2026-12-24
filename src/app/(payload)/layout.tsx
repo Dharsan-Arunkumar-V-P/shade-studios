@@ -1,0 +1,23 @@
+import config from "@payload-config";
+import "@payloadcms/next/css";
+import type { ServerFunctionClient } from "payload";
+import { handleServerFunctions, RootLayout } from "@payloadcms/next/layouts";
+// @ts-expect-error Payload generates this JavaScript import map when the app starts.
+import { importMap } from "./admin/importMap.js";
+import "./custom.scss";
+import { AdminSetupRequired } from "@/components/admin/setup-required";
+
+type PayloadLayoutProps = { children: React.ReactNode };
+
+const serverFunction: ServerFunctionClient = async (args) => {
+  "use server";
+  return handleServerFunctions({ ...args, config, importMap });
+};
+
+export default function PayloadAdminLayout({ children }: PayloadLayoutProps) {
+  if (!process.env.DATABASE_URL || !process.env.PAYLOAD_SECRET) {
+    return <html lang="en"><head><meta name="robots" content="noindex, nofollow, noarchive" /><title>Admin setup required — Shade Studios</title></head><body><AdminSetupRequired /></body></html>;
+  }
+
+  return <RootLayout config={config} importMap={importMap} serverFunction={serverFunction}>{children}</RootLayout>;
+}

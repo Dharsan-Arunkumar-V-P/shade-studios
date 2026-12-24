@@ -1,0 +1,53 @@
+:root {
+  --theme-bg: #09090d;
+  --theme-text: #f4f0e8;
+  --theme-elevation-0: #09090d;
+  --theme-elevation-50: #111116;
+  --theme-elevation-100: #17171e;
+  --theme-elevation-150: #202027;
+  --theme-elevation-200: #292830;
+  --theme-elevation-800: #ddd8cd;
+  --theme-elevation-900: #f4f0e8;
+  --theme-success-500: #ebd49a;
+}
+
+@layer payload {
+  .shade-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #f4f0e8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.55rem;
+    letter-spacing: -0.055em;
+  }
+
+  .shade-admin-brand svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    color: #ebd49a;
+  }
+
+  .shade-admin-brand__period {
+    color: #ebd49a;
+  }
+
+  .dashboard .template-default__wrap {
+    background-image: radial-gradient(ellipse at 80% 0%, rgb(170 162 199 / 8%), transparent 42%);
+  }
+
+  .nav-group__toggle,
+  .nav a,
+  .nav-group__label {
+    letter-spacing: 0.015em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #ebd49a;
+    outline-offset: 3px;
+  }
+}
