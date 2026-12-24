@@ -17,17 +17,14 @@ export async function Hero() {
         <div className="hero__copy">
           <p className="eyebrow hero__eyebrow"><span className="eyebrow-dot" /> Dharsan Arunkumar V P <span className="eyebrow-divider">/</span> Shade</p>
           <h1 id="hero-title">{hero.heading.endsWith(".") ? hero.heading.slice(0, -1) : hero.heading}<span className="hero__full-stop">.</span></h1>
-          <p className="hero__position">Creative Strategy <span>×</span> Product Design <span>×</span> Technology</p>
+          <p className="hero__position">Graphic Design <span>×</span> Branding <span>×</span> Creative Strategy</p>
           <p className="hero__intro">{hero.introduction || homeCopy.statement}</p>
           <p className="hero__detail">{hero.body || homeCopy.introduction}</p>
           <div className="hero__actions">
-            <ButtonLink href="#work" className="hero__primary">
-              Explore selected work <ArrowDown aria-hidden="true" size={16} />
-            </ButtonLink>
+            <ButtonLink href="#work" className="hero__primary">Explore selected work <ArrowDown aria-hidden="true" size={16} /></ButtonLink>
             <ResumeCTA document={resume} className="hero__resume" />
           </div>
         </div>
-
         <div className="hero__visual" aria-label="Celestial artwork and portrait placeholder">
           <div className="hero__orbit-label hero__orbit-label--top">A creative practice</div>
           <CrescentExperience />
