@@ -72,7 +72,7 @@ export const projects: Project[] = [
       "Give the assembly a recognisable mark and a set of posters that can carry registration information, club acknowledgements and the committee list without losing the identity.",
     creativeDirection:
       "The mark combines a document-shaped crest, classical columns and a single gold star. Posters keep that navy mark on a pale ground, with purple and gold used for offers and emphasis. Campaign lines such as “Early Bird Slots Claimed” sit in the same system as the committee list.",
-    role: "Graphic design for the event identity, campaign posters and information layouts. Editable poster files and logo exports are in the SENATE work files. This page does not claim a Senate committee title.",
+    role: "Creatives Committee Head for SENATE 2026, leading the creative committee, alongside hands-on graphic design for the event identity, campaign posters and information layouts.",
     tools: ["Adobe Photoshop", "Adobe Illustrator"],
     deliverables: ["SENATE assembly mark", "Early-bird registration poster", "Committee list poster", "Logo animation exports in the source folder"],
     gallery: [
