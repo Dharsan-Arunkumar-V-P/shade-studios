@@ -47,7 +47,7 @@ export default async function AboutPage() {
           <ol className="method-list">{method.map(([letter, title, description]) => <li key={letter}><span>{letter}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
         </section>
         <section className="about-resume" aria-labelledby="about-resume-title">
-          <div><p className="eyebrow">PROFESSIONAL PROFILE</p><h2 id="about-resume-title">More details, in time.</h2><p>Verified experience and a résumé will be added when the approved materials are ready.</p></div>
+          <div><p className="eyebrow">PROFESSIONAL PROFILE</p><h2 id="about-resume-title">The current résumé.</h2><p>Experience, education and practice details are in the PDF.</p></div>
           <ResumeCTA document={resume} />
         </section>
       </Container>

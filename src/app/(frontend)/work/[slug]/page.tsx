@@ -21,8 +21,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!project) notFound();
   const gallery = (project.gallery ?? []).flatMap((media) => {
     if (typeof media !== "object" || !media?.url) return [];
-    return [{ src: new URL(media.url, "https://shadestudios.me").pathname, alt: media.alt || `${project.title} project image` }];
+    return [{
+      src: media.url,
+      alt: media.alt || `${project.title} project image`,
+      width: media.width ?? undefined,
+      height: media.height ?? undefined,
+    }];
   });
+  const tools = project.toolList?.length ? project.toolList.join(", ") : null;
+  const deliverables = project.deliverables?.length ? project.deliverables.join(" · ") : null;
   const sections = [
     { heading: "Project overview", body: project.fullDescription || "Editorial content pending verified project details." },
     { heading: "Problem or opportunity", body: project.problem },
@@ -30,6 +37,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     { heading: "Design process", body: project.designProcess },
     { heading: "Key decisions", body: project.keyDecisions },
     { heading: "Final solution", body: project.finalSolution },
+    { heading: "Deliverables", body: deliverables },
+    { heading: "Tools", body: tools },
     { heading: "Role & responsibilities", body: project.role },
     { heading: "Learnings", body: project.learnings },
   ].filter((section) => Boolean(section.body)) as { heading: string; body: string }[];
@@ -42,12 +51,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           title: project.title,
           category: project.category,
           summary: project.shortDescription,
-          year: project.year ? String(project.year) : undefined,
+          year: project.yearLabel ?? (project.year ? String(project.year) : undefined),
           role: project.role ?? undefined,
           sections,
           gallery,
           outcome: project.outcomes || undefined,
         }} />
+        {project.links?.map((link) => <a className="text-link" href={link.href} key={link.href} target="_blank" rel="noreferrer">{link.label} <ArrowUpRight aria-hidden="true" size={15} /></a>)}
         {project.relatedYouTubeURL ? <a className="text-link" href={project.relatedYouTubeURL} target="_blank" rel="noreferrer">Related video <ArrowUpRight aria-hidden="true" size={15} /></a> : null}
         {project.relatedInstagramURL ? <a className="text-link" href={project.relatedInstagramURL} target="_blank" rel="noreferrer">Related Instagram post <ArrowUpRight aria-hidden="true" size={15} /></a> : null}
       </Container>

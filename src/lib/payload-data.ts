@@ -2,9 +2,9 @@ import "server-only";
 import { getPayload } from "payload";
 import type { CollectionSlug, Where } from "payload";
 import config from "@payload-config";
-import type { Project } from "@/data/projects";
+import { projects as localProjects, type Project, type ProjectImage } from "@/data/projects";
 import type { LocalTrack } from "@/data/music";
-import { siteConfig } from "@/data/site";
+import { contactConfig, siteConfig } from "@/data/site";
 
 export type CmsMedia = {
   id: number | string;
@@ -13,6 +13,8 @@ export type CmsMedia = {
   caption?: string | null;
   filename?: string | null;
   isPublic?: boolean | null;
+  width?: number | null;
+  height?: number | null;
   _status?: "draft" | "published" | null;
 };
 
@@ -35,6 +37,13 @@ export type CmsPortfolio = {
   gallery?: (CmsMedia | number)[] | null;
   role?: string | null;
   year?: number | null;
+  yearLabel?: string | null;
+  lifecycle?: string | null;
+  tools?: { tool: string }[] | null;
+  toolList?: string[] | null;
+  deliverables?: string[] | null;
+  disciplines?: string[] | null;
+  links?: { label: string; href: string }[] | null;
   relatedYouTubeURL?: string | null;
   relatedInstagramURL?: string | null;
   featured?: boolean | null;
@@ -199,9 +208,14 @@ export async function getFeaturedProjects(limit = 3): Promise<CmsPortfolio[]> {
     .filter((project) => project._status === "published" && project.archived !== true);
   if (selected.length) return selected.slice(0, limit);
 
-  return findPublicDocs<CmsPortfolio>("portfolio", {
+  const published = await findPublicDocs<CmsPortfolio>("portfolio", {
     and: [{ featured: { equals: true } }, { _status: { equals: "published" } }, { archived: { not_equals: true } }],
   }, limit);
+  if (published.length) return published;
+  return localProjects
+    .filter((project) => project.featured && project.status === "published")
+    .slice(0, limit)
+    .map(localToCms);
 }
 
 export async function getFeaturedArtwork(): Promise<CmsArtwork[]> {
@@ -232,13 +246,18 @@ export async function getFeaturedVideos(): Promise<CmsVideo[]> {
 }
 
 export async function getPortfolioProjects(category?: string): Promise<CmsPortfolio[]> {
-  return findPublicDocs<CmsPortfolio>("portfolio", {
+  const published = await findPublicDocs<CmsPortfolio>("portfolio", {
     and: [
       { _status: { equals: "published" } },
       { archived: { not_equals: true } },
       ...(category && category !== "All work" ? [{ category: { equals: category } }] : []),
     ],
   }, 100);
+  if (published.length) return published;
+  return localProjects
+    .filter((project) => project.status === "published")
+    .filter((project) => !category || category === "All work" || project.category === category)
+    .map(localToCms);
 }
 
 export async function getPortfolioProject(slug: string): Promise<CmsPortfolio | null> {
@@ -250,7 +269,41 @@ export async function getPortfolioProject(slug: string): Promise<CmsPortfolio | 
       { archived: { not_equals: true } },
     ],
   }, 1);
-  return projects[0] ?? null;
+  if (projects[0]) return projects[0];
+  const local = localProjects.find((project) => project.slug === slug && project.status === "published");
+  return local ? localToCms(local) : null;
+}
+
+function imageMedia(image: ProjectImage): CmsMedia {
+  return { id: image.src, url: image.src, alt: image.alt, isPublic: true, width: image.width, height: image.height };
+}
+
+function localToCms(project: Project): CmsPortfolio {
+  const numericYear = project.year && /^\d{4}$/.test(project.year) ? Number(project.year) : null;
+  return {
+    id: project.slug,
+    title: project.title,
+    slug: project.slug,
+    shortDescription: project.description,
+    fullDescription: project.overview,
+    problem: project.objective,
+    designProcess: project.creativeDirection,
+    category: project.category,
+    world: project.world ?? null,
+    coverImage: project.coverImage ? { id: project.coverImage, url: project.coverImage, alt: project.coverAlt ?? project.title, isPublic: true } : null,
+    gallery: project.gallery.map(imageMedia),
+    role: project.role,
+    year: numericYear,
+    yearLabel: project.year ?? null,
+    featured: Boolean(project.featured),
+    lifecycle: project.lifecycle,
+    toolList: project.tools,
+    deliverables: project.deliverables,
+    disciplines: project.disciplines ?? null,
+    links: project.links ?? null,
+    _status: "published",
+    outcomes: project.outcome ?? null,
+  };
 }
 
 export async function getPublishedReleases(): Promise<CmsRelease[]> {
@@ -286,27 +339,55 @@ export async function getPublicResume(): Promise<CmsDocument | null> {
   return documents[0] ?? null;
 }
 
+function toolNames(entry: CmsPortfolio) {
+  if (entry.toolList?.length) return entry.toolList;
+  return (entry.tools ?? []).flatMap((item) => (item.tool ? [item.tool] : []));
+}
+
+function galleryImages(entry: CmsPortfolio): Project["gallery"] {
+  return (entry.gallery ?? []).flatMap((media) => {
+    if (typeof media !== "object" || !media?.url) return [];
+    return [{ src: media.url, alt: media.alt || entry.title, width: media.width ?? 1600, height: media.height ?? 1100 }];
+  });
+}
+
 export function toProject(entry: CmsPortfolio): Project {
   const cover = typeof entry.coverImage === "object" && entry.coverImage ? entry.coverImage : null;
+  const world = entry.world === "venture" || entry.world === "artist" ? entry.world : undefined;
+  const lifecycle = entry.lifecycle === "In Development" || entry.lifecycle === "Concept" || entry.lifecycle === "Live" ? entry.lifecycle : "Live";
   return {
     slug: entry.slug,
     title: entry.title,
-    category: entry.category as Project["category"],
+    category: entry.category,
     description: entry.shortDescription,
-    year: entry.year ? String(entry.year) : undefined,
+    year: entry.yearLabel ?? (entry.year ? String(entry.year) : undefined),
     coverImage: cover?.url ?? undefined,
     coverAlt: cover?.alt ?? entry.title,
     href: `/work/${entry.slug}`,
+    disciplines: entry.disciplines ?? undefined,
     status: "published",
+    lifecycle,
+    featured: Boolean(entry.featured),
+    world,
+    overview: entry.fullDescription ?? "",
+    objective: entry.problem ?? "",
+    creativeDirection: entry.designProcess ?? "",
+    role: entry.role ?? "",
+    tools: toolNames(entry),
+    deliverables: entry.deliverables ?? [],
+    outcome: entry.outcomes ?? undefined,
+    gallery: galleryImages(entry),
+    links: entry.links ?? undefined,
   };
 }
 
 export function getCmsContact(settings: CmsWebsiteSettings | null): CmsServices {
   const contact = settings?.contact;
+  const socials = (contact?.socialLinks ?? []).filter((item) => item.label && item.url).map((item) => ({ label: item.label, href: item.url }));
   return {
-    email: contact?.email?.trim() ?? "",
-    whatsappNumber: contact?.whatsappNumber?.trim() ?? "",
-    socials: (contact?.socialLinks ?? []).filter((item) => item.label && item.url).map((item) => ({ label: item.label, href: item.url })),
+    email: contact?.email?.trim() || contactConfig.email,
+    whatsappNumber: contact?.whatsappNumber?.trim() || contactConfig.whatsappNumber,
+    socials: socials.length ? socials : [...contactConfig.socials],
   };
 }
 

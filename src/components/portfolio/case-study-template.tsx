@@ -14,7 +14,7 @@ export type CaseStudyContent = {
   role?: string;
   sections: CaseStudySection[];
   outcome?: string;
-  gallery?: { src: string; alt: string }[];
+  gallery?: { src: string; alt: string; width?: number; height?: number }[];
 };
 
 /** Reusable evidence-led case study layout; only verified content should be supplied. */
@@ -32,7 +32,7 @@ export function CaseStudyTemplate({ project }: { project: CaseStudyContent }) {
           <h2>{section.heading}</h2><div>{section.body}</div>
         </section>
       ))}
-      {project.gallery?.length ? <section className="case-study-template__gallery" aria-label="Project imagery">{project.gallery.map((image, index) => <figure key={`${image.src}-${index}`}><Image src={image.src} alt={image.alt} width={1600} height={1100} sizes="(max-width: 700px) 100vw, 80vw" unoptimized /></figure>)}</section> : null}
+      {project.gallery?.length ? <section className="case-study-template__gallery" aria-label="Project imagery">{project.gallery.map((image, index) => <figure key={`${image.src}-${index}`}><Image src={image.src} alt={image.alt} width={image.width ?? 1600} height={image.height ?? 1100} sizes="(max-width: 700px) 100vw, 80vw" unoptimized /></figure>)}</section> : null}
       {project.outcome ? <p className="case-study-template__outcome">{project.outcome}</p> : null}
     </article>
   );
