@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -5,8 +6,8 @@
   --color-bone: #f4f0e8;
   --color-champagne: #ebd49a;
   --color-lavender: #aaa2c7;
-  --font-display: "Iowan Old Style", "Baskerville Old Face", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --font-sans: "Montserrat", "Segoe UI", Arial, sans-serif;
   --breakpoint-xs: 24rem;
 }
 
@@ -659,4 +660,19 @@ img, svg { max-width: 100%; }
   .hero__footnote { font-size: .49rem; }
   .page-intro h1 { font-size: 3.35rem; }
   .work-filter { padding-inline: .58rem; font-size: .6rem; }
+}
+
+
+/* Typography refinement — larger, clearer desktop reading with Montserrat throughout.
+   Existing italic treatments remain italic; only the type family changes. */
+@media (min-width: 1101px) {
+  body { font-size: 17px; }
+  .desktop-nav a { font-size: .82rem; }
+  .eyebrow { font-size: .72rem; }
+  .hero__detail, .section-heading__description { font-size: 1.05rem; }
+  .project-card__details > p { font-size: .92rem; }
+  .capability-row p { font-size: .94rem; }
+  .world-section__copy > p:not(.eyebrow) { font-size: 1.08rem; }
+  .page-intro__bottom > p, .case-study-template__summary { font-size: 1.08rem; }
+  .case-study-template__section > div { font-size: 1rem; }
 }
