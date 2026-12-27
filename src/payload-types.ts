@@ -245,7 +245,7 @@ export interface Portfolio {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Uploaded media is private by default. Mark public only when safe for public use.
+ * Uploaded media starts as a draft and private. Publish it and mark it public only when safe for public use.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -261,11 +261,12 @@ export interface Media {
   description?: string | null;
   uploadedDate?: string | null;
   /**
-   * Required for unauthenticated public pages to read this media file.
+   * Public access requires both this switch and the Published status.
    */
   isPublic?: boolean | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
   url?: string | null;
   thumbnailURL?: string | null;
   filename?: string | null;
@@ -711,6 +712,7 @@ export interface MediaSelect<T extends boolean = true> {
   isPublic?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
   url?: T;
   thumbnailURL?: T;
   filename?: T;
@@ -795,6 +797,8 @@ export interface WebsiteSetting {
     heroHeading?: string | null;
     heroIntroduction?: string | null;
     heroBody?: string | null;
+    ventureIntroduction?: string | null;
+    artistIntroduction?: string | null;
     profileImage?: (number | null) | Media;
     /**
      * The public résumé link appears only when its document is published and explicitly public.
@@ -829,6 +833,7 @@ export interface WebsiteSetting {
      * Use approved, first-person biography only. Do not add unverified qualifications or employment history.
      */
     biography?: string | null;
+    homepageTeaser?: string | null;
     creativePhilosophy?: string | null;
     resumeDocument?: (number | null) | Document;
   };
@@ -867,6 +872,8 @@ export interface WebsiteSettingsSelect<T extends boolean = true> {
         heroHeading?: T;
         heroIntroduction?: T;
         heroBody?: T;
+        ventureIntroduction?: T;
+        artistIntroduction?: T;
         profileImage?: T;
         resumeDocument?: T;
       };
@@ -898,6 +905,7 @@ export interface WebsiteSettingsSelect<T extends boolean = true> {
     | T
     | {
         biography?: T;
+        homepageTeaser?: T;
         creativePhilosophy?: T;
         resumeDocument?: T;
       };

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27
+- Provisioned local PostgreSQL 16 via Docker for development, created the Git-ignored `.env` with a generated Payload secret, and verified the Payload schema push and branded admin UI at `/admin`.
+- Regenerated `src/payload-types.ts` to match the current collection/global schemas (Media drafts/`_status`, Website Settings venture/artist introductions and homepage teaser).
+- Verified lint, typecheck and production build; smoke-tested all six public routes plus `/robots.txt`, `/sitemap.xml` and `/admin` locally.
+
 ## 2026-12-24
 - Implemented the Next.js App Router website with all six public routes, responsive celestial visual system, lazy dimensional crescent with WebGL/reduced-motion fallback, SEO metadata and server-rendered published-content hooks.
 - Integrated Payload CMS 3.91.0 with PostgreSQL, owner-only access/authentication, secure collection/global schemas, protected uploads/documents, local storage, optional S3 adapter, migrations and branded admin graphics.

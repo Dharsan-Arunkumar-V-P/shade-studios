@@ -1,7 +1,7 @@
 # Project Status
 
-**Status:** Public website implemented; Payload CMS integrated; awaiting local PostgreSQL and owner setup
-**Last updated:** 2026-12-24
+**Status:** Public website implemented; Payload CMS live against local PostgreSQL; awaiting owner account creation
+**Last updated:** 2026-12-27
 
 ## Completed
 - Confirmed this repository is the clean foundation for shadestudios.me, the personal portfolio and creative universe of Dharsan Arunkumar V P (Shade).
@@ -16,9 +16,10 @@
 - Integrated Payload 3.91.0, PostgreSQL, owner-only authentication/access policies, protected uploads/documents, published-content server loaders, six collections and Website Settings; branded the built-in admin graphics and generated Payload types/import map.
 - Added optional S3-compatible storage configuration, local upload isolation, migration/backup setup and owner bootstrap documentation. No secrets, account, database, cloud storage or deployment were created.
 - Verified TypeScript, ESLint and production build; smoke-tested `/`, `/work`, `/about`, `/artist`, `/venture`, `/contact`, `/robots.txt` and `/sitemap.xml` locally. Confirmed the owner bootstrap refuses to run without local strong credentials.
+- Provisioned a local PostgreSQL 16 database via Docker (`shade-studios-postgres`, published on `127.0.0.1:5432`), created the Git-ignored `.env` with a generated `PAYLOAD_SECRET`, and confirmed Payload pushes its schema and serves the branded admin UI at `/admin`.
 
 ## In progress
-- Setting up an owner-controlled local PostgreSQL database and private `.env`, then exercising Payload login and publishing with the owner's first account.
+- Creating the single owner account with `pnpm payload:create-owner` once `OWNER_EMAIL` and a strong `OWNER_PASSWORD` are set in the local `.env`, then exercising Payload login and publishing.
 
 ## Not started
 - Live database-backed tests for owner login/lockout, collection access, draft/publish/unpublish, file access and cache invalidation.
