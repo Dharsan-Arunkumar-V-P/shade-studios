@@ -38,9 +38,11 @@ export function CrescentExperience() {
   const host = useRef<HTMLDivElement>(null);
   const pointer = useRef<Pointer>({ x: 0, y: 0 });
   const invalidateRef = useRef<(() => void) | null>(null);
+  const webGLSupportChecked = useRef(false);
   const [active, setActive] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [webGLSupported, setWebGLSupported] = useState(false);
   const reduced = useSyncExternalStore(
     (callback) => {
       const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -50,13 +52,13 @@ export function CrescentExperience() {
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     () => true,
   );
-  const finePointer = useSyncExternalStore(
+  const supportsInteractiveCanvas = useSyncExternalStore(
     (callback) => {
-      const query = window.matchMedia("(pointer: fine)");
+      const query = window.matchMedia("(pointer: fine) and (min-width: 768px)");
       query.addEventListener("change", callback);
       return () => query.removeEventListener("change", callback);
     },
-    () => window.matchMedia("(pointer: fine)").matches,
+    () => window.matchMedia("(pointer: fine) and (min-width: 768px)").matches,
     () => false,
   );
 
@@ -64,27 +66,29 @@ export function CrescentExperience() {
   const markFailed = useCallback(() => setFailed(true), []);
 
   useEffect(() => {
-    const canvas = document.createElement("canvas");
-    const context = canvas.getContext("webgl2");
-    const supported = Boolean(context);
-    context?.getExtension("WEBGL_lose_context")?.loseContext();
+    const element = host.current;
+    if (!element) return;
 
-    if (supported && !reduced && host.current) {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          setActive(true);
-          observer.disconnect();
-        }
-      }, { rootMargin: "180px" });
-      observer.observe(host.current);
-      return () => observer.disconnect();
-    }
+    const observer = new IntersectionObserver(([entry]) => {
+      const isVisible = entry.isIntersecting;
+      setActive(isVisible);
+      setReady(false);
 
-    return undefined;
-  }, [reduced]);
+      if (!isVisible || reduced || !supportsInteractiveCanvas || webGLSupportChecked.current) return;
+      webGLSupportChecked.current = true;
+
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("webgl2");
+      if (!context) return;
+      context.getExtension("WEBGL_lose_context")?.loseContext();
+      setWebGLSupported(true);
+    }, { rootMargin: "180px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [reduced, supportsInteractiveCanvas]);
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (!finePointer || reduced || !invalidateRef.current) return;
+    if (!supportsInteractiveCanvas || reduced || !invalidateRef.current) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     pointer.current.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
     pointer.current.y = -(((event.clientY - bounds.top) / bounds.height) * 2 - 1);
@@ -96,9 +100,11 @@ export function CrescentExperience() {
     invalidateRef.current?.();
   }
 
+  const canvasEnabled = active && webGLSupported && supportsInteractiveCanvas && !reduced && !failed;
+
   return (
     <div
-      className={`crescent-experience${ready && !failed ? " is-ready" : ""}`}
+      className={`crescent-experience${active ? " is-active" : ""}${ready && canvasEnabled ? " is-ready" : ""}`}
       ref={host}
       aria-hidden="true"
       onPointerMove={handlePointerMove}
@@ -106,7 +112,7 @@ export function CrescentExperience() {
     >
       <div className="crescent-experience__fallback"><span /></div>
       <div className="crescent-experience__canvas">
-        {active && !failed ? (
+        {canvasEnabled ? (
           <CanvasBoundary onFail={markFailed}>
             <Suspense fallback={null}>
               <CrescentCanvas pointer={pointer} invalidateRef={invalidateRef} onReady={markReady} />

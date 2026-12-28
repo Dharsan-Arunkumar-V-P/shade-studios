@@ -8,7 +8,7 @@ export const Documents: CollectionConfig = {
   labels: { singular: "Document", plural: "Documents" },
   admin: {
     useAsTitle: "title",
-    group: "Publishing",
+    group: "Media & Documents",
     defaultColumns: ["title", "category", "publicDownload", "_status", "updatedAt"],
     listSearchableFields: ["title", "category"],
     description: "Uploaded outside public/; downloads require explicit publication and public permission.",

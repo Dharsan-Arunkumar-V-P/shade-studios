@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 
-export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
+export function ProjectCard({ project, index = 0, preload = false }: { project: Project; index?: number; preload?: boolean }) {
   return (
     <article className={`project-card${index === 0 ? " project-card--featured" : ""}`}>
       <Link className="project-card__link" href={project.href} aria-label={`Read the ${project.title} case study`}>
@@ -15,6 +15,8 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
               fill
               sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 760px"
               className="project-card__image"
+              unoptimized={project.coverImage.startsWith("http")}
+              preload={preload}
             />
           ) : (
             <div className="project-card__art" aria-hidden="true"><span>{project.title.slice(0, 1)}</span></div>

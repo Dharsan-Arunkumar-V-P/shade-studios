@@ -1,29 +1,47 @@
 import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
 import "../globals.css";
 import { siteConfig } from "@/data/site";
 import { MusicPlayerProvider } from "@/components/artist/music-player-provider";
 import { SiteShell } from "@/components/layout/site-shell";
+import { getWebsiteSettings } from "@/lib/payload-data";
+import { musicTracks as localMusicTracks } from "@/data/music";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: { default: "Dharsan ‘Shade’ — Creative Strategy × Product Design × Technology", template: "%s — Shade" },
-  description: siteConfig.description,
-  applicationName: "Shade",
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: "Shade — Personal Portfolio & Creative Universe",
-    title: "Dharsan ‘Shade’ — Creative Strategy × Product Design × Technology",
-    description: siteConfig.description,
-    url: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dharsan ‘Shade’ — Creative Strategy × Product Design × Technology",
-    description: siteConfig.description,
-  },
-  icons: { icon: "/icon.svg" },
-};
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "600", "800"],
+  display: "swap",
+  variable: "--font-poppins",
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getWebsiteSettings();
+  const seo = settings?.seo;
+  const title = seo?.siteTitle?.trim() || "Dharsan ‘Shade’ — Creative Strategy × Product Design × Technology";
+  const description = seo?.siteDescription?.trim() || siteConfig.description;
+  const socialImage = typeof seo?.socialImage === "object"
+    && seo.socialImage
+    && seo.socialImage.isPublic === true
+    && seo.socialImage._status === "published"
+    ? seo.socialImage
+    : null;
+  const image = socialImage?.url
+    ? new URL(socialImage.url, siteConfig.url).toString()
+    : undefined;
+  const images = image ? [{ url: image, alt: socialImage?.alt || title }] : undefined;
+  const siteName = seo?.siteName?.trim() || "Shade — Personal Portfolio & Creative Universe";
+
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: { default: title, template: "%s — Shade" },
+    description,
+    applicationName: "Shade",
+    alternates: { canonical: "/" },
+    openGraph: { type: "website", siteName, title, description, url: "/", images },
+    twitter: { card: "summary_large_image", title, description, ...(image ? { images: [image] } : {}) },
+    icons: { icon: "/icon.svg" },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#09090D", colorScheme: "dark" };
 
@@ -42,9 +60,11 @@ const personSchema = {
 
 export default function FrontendRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth" className={poppins.variable}>
       <body id="top">
-        <MusicPlayerProvider><SiteShell>{children}</SiteShell></MusicPlayerProvider>
+        <MusicPlayerProvider initialTracks={localMusicTracks}>
+          <SiteShell>{children}</SiteShell>
+        </MusicPlayerProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }} />
       </body>
     </html>

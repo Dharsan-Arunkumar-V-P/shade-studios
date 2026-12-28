@@ -13,27 +13,49 @@ import { Videos } from "./collections/Videos";
 import { Documents } from "./collections/Documents";
 import { Media } from "./collections/Media";
 import { WebsiteSettings } from "./globals/WebsiteSettings";
+import { AdminSessions } from "./collections/AdminSessions";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
-const publicOrigin = process.env.NEXT_PUBLIC_SITE_URL ?? "https://shadestudios.me";
+const publicOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://shadestudios.me";
+const localOrigins = process.env.NODE_ENV === "production" ? [] : ["http://localhost:3000"];
+const s3Requested = Boolean(
+  process.env.S3_BUCKET
+  || process.env.S3_ACCESS_KEY_ID
+  || process.env.S3_SECRET_ACCESS_KEY
+  || process.env.S3_ENDPOINT
+  || process.env.S3_REGION,
+);
 const s3Enabled = Boolean(
   process.env.S3_BUCKET && process.env.S3_ACCESS_KEY_ID && process.env.S3_SECRET_ACCESS_KEY,
 );
 
+if (s3Requested && !s3Enabled) {
+  throw new Error("S3 storage configuration is incomplete. Set S3_BUCKET, S3_ACCESS_KEY_ID, and S3_SECRET_ACCESS_KEY together.");
+}
+
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET ?? "",
   serverURL: publicOrigin,
-  csrf: [publicOrigin, "http://localhost:3000"],
-  cors: [publicOrigin, "http://localhost:3000"],
+  csrf: [publicOrigin, ...localOrigins],
+  cors: [publicOrigin, ...localOrigins],
   telemetry: false,
   editor: lexicalEditor(),
   admin: {
     user: Users.slug,
     importMap: { baseDir: currentDirectory },
     components: {
+      views: {
+        dashboard: {
+          Component: "/components/admin/page-inventory#WebsiteManager",
+          exact: true,
+        },
+      },
       graphics: {
         Logo: "/components/admin/brand#ShadeAdminLogo",
         Icon: "/components/admin/brand#ShadeAdminIcon",
+      },
+      logout: {
+        Button: "/components/admin/google-logout-button#GoogleLogoutButton",
       },
     },
     meta: {
@@ -45,15 +67,15 @@ export default buildConfig({
       openGraph: { title: "Shade Studios Admin", description: "Private owner dashboard." },
     },
     theme: "dark",
-    routes: { createFirstUser: "/create-first-user" },
+    routes: { login: "/login", createFirstUser: "/login" },
     autoLogin: false,
-    autoRefresh: true,
+    autoRefresh: false,
   },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL ?? "" },
     migrationDir: path.resolve(process.cwd(), "src/migrations"),
   }),
-  collections: [Users, Portfolio, Music, Artwork, Videos, Documents, Media],
+  collections: [Users, AdminSessions, Portfolio, Music, Artwork, Videos, Documents, Media],
   globals: [WebsiteSettings],
   upload: {
     requestSizeLimit: 25 * 1024 * 1024,

@@ -28,7 +28,7 @@ export const Videos: CollectionConfig = {
     { name: "title", type: "text", required: true, maxLength: 140 },
     { name: "description", type: "textarea", maxLength: 1800 },
     { name: "youtubeURL", type: "text", required: true, validate: (value: unknown) => Boolean(getYouTubeVideoId(value)) || "Enter a valid YouTube video URL." },
-    { name: "youtubeVideoID", type: "text", maxLength: 11, admin: { description: "Optional; the public player derives this securely from the validated video URL." } },
+    { name: "youtubeVideoID", type: "text", maxLength: 11, admin: { hidden: true } },
     { name: "thumbnail", type: "upload", relationTo: "media" },
     { name: "category", type: "select", required: true, options: ["Music Video", "Promotional Video", "Interview", "Creative Process", "Project Showcase", "Other"] },
     { name: "featured", type: "checkbox", defaultValue: false },

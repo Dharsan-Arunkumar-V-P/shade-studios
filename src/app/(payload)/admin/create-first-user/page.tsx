@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import { AdminSetupRequired } from "@/components/admin/setup-required";
 
-// Owner bootstrap is a local CLI operation; never present an unauthenticated signup form.
-export default function DisabledRegistrationPage(): never {
-  redirect("/admin/login?registration=disabled");
+// Keep the legacy first-user route informational; only the allowlisted OAuth callback provisions an owner.
+export default function DisabledRegistrationPage() {
+  return <AdminSetupRequired ownerAccountMissing />;
 }

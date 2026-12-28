@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { navigationItems } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
-import { CrescentMark } from "@/components/celestial/crescent-mark";
+import { BrandLogo } from "@/components/shared/brand-logo";
+import { CookieSettingsLink } from "@/components/privacy/cookie-consent";
 import { getCmsContact, getWebsiteSettings } from "@/lib/payload-data";
 
 export async function SiteFooter() {
@@ -13,9 +14,8 @@ export async function SiteFooter() {
       <div className="container">
         <div className="site-footer__main">
           <div className="site-footer__identity">
-            <Link className="brand" href="/" aria-label="Shade — home">
-              <CrescentMark />
-              <span>shade<span className="brand__period">.</span></span>
+            <Link className="brand" href="/" aria-label="Shade Studios — home">
+              <BrandLogo alt="" className="brand__logo" loading="eager" />
             </Link>
             <p>{settings?.footerContent?.trim() || siteConfig.title}</p>
           </div>
@@ -33,6 +33,7 @@ export async function SiteFooter() {
                 {social.label} <ArrowUpRight aria-hidden="true" size={13} />
               </a>
             ))}
+            <CookieSettingsLink />
           </nav>
         </div>
         <div className="site-footer__bottom">
