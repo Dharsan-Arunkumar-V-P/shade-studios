@@ -1,11 +1,19 @@
 import config from "@payload-config";
 import "@payloadcms/next/css";
+import { Poppins } from "next/font/google";
 import type { ServerFunctionClient } from "payload";
 import { handleServerFunctions, RootLayout } from "@payloadcms/next/layouts";
 // @ts-expect-error Payload generates this JavaScript import map when the app starts.
 import { importMap } from "./admin/importMap.js";
 import "./custom.scss";
 import { AdminSetupRequired } from "@/components/admin/setup-required";
+
+const adminPoppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  display: "swap",
+  variable: "--font-admin-ui",
+});
 
 type PayloadLayoutProps = { children: React.ReactNode };
 
@@ -19,5 +27,5 @@ export default function PayloadAdminLayout({ children }: PayloadLayoutProps) {
     return <html lang="en"><head><meta name="robots" content="noindex, nofollow, noarchive" /><title>Admin setup required — Shade Studios</title></head><body><AdminSetupRequired /></body></html>;
   }
 
-  return <RootLayout config={config} importMap={importMap} serverFunction={serverFunction}>{children}</RootLayout>;
+  return <RootLayout config={config} htmlProps={{ className: adminPoppins.variable }} importMap={importMap} serverFunction={serverFunction}>{children}</RootLayout>;
 }

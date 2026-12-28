@@ -1,15 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, Orbit } from "lucide-react";
-import { projects } from "@/data/projects";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ProjectCard } from "@/components/portfolio/project-card";
-import { getFeaturedProjects, toProject } from "@/lib/payload-data";
+import { getFeaturedProjects, getWebsiteSettings } from "@/lib/payload-data";
 
 export async function SelectedWork() {
-  const fromCMS = await getFeaturedProjects();
-  const featured = (fromCMS.length ? fromCMS.map(toProject) : projects.filter((project) => project.status === "published")).slice(0, 3);
+  const [featured, settings] = await Promise.all([getFeaturedProjects(), getWebsiteSettings()]);
 
   return (
     <section className="section selected-work" id="work" aria-labelledby="work-heading">
@@ -17,8 +15,8 @@ export async function SelectedWork() {
         <Reveal>
           <SectionHeading
             eyebrow="01 / SELECTED WORK"
-            title="Thinking made tangible."
-            description="A selection of work across strategy, product design and technology."
+            title={settings?.homepage?.selectedWorkHeading || "Thinking made tangible."}
+            description={settings?.homepage?.selectedWorkDescription || "A selection of work across strategy, product design and technology."}
             action={<Link className="text-link" href="/work">Explore all work <ArrowUpRight aria-hidden="true" size={15} /></Link>}
           />
         </Reveal>

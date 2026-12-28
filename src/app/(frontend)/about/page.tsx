@@ -1,8 +1,9 @@
+import Image from "next/image";
 import { Compass, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { ResumeCTA } from "@/components/shared/resume-cta";
 import { pageMetadata } from "@/lib/metadata";
-import { getPublicResume, getWebsiteSettings } from "@/lib/payload-data";
+import { getCmsContact, getPublicMediaSrc, getPublicResume, getWebsiteSettings } from "@/lib/payload-data";
 
 export const metadata = pageMetadata(
   "About Dharsan ‘Shade’",
@@ -22,15 +23,28 @@ export default async function AboutPage() {
   const [settings, resume] = await Promise.all([getWebsiteSettings(), getPublicResume()]);
   const biography = settings?.about?.biography?.trim();
   const philosophy = settings?.about?.creativePhilosophy?.trim();
+  const portrait = typeof settings?.homepage?.profileImage === "object"
+    && settings.homepage.profileImage !== null
+    && settings.homepage.profileImage.isPublic === true
+    && settings.homepage.profileImage._status === "published"
+    ? settings.homepage.profileImage
+    : null;
+  const socials = getCmsContact(settings).socials;
   return (
     <main id="main-content" className="page-main about-page">
       <Container>
         <header className="page-intro about-page__intro">
           <p className="eyebrow"><span className="eyebrow-dot" /> ABOUT THE CREATIVE <span className="eyebrow-divider">/</span> SHADE</p>
-          <h1>Design is how<br /><em>ideas become visible.</em></h1>
+          <h1>{settings?.about?.pageHeadingLead?.trim() || "Design is how"}<br /><em>{settings?.about?.pageHeadingEmphasis?.trim() || "ideas become visible."}</em></h1>
           <div className="page-intro__bottom">
             <p>{biography || "I’m Dharsan Arunkumar V P, known professionally as Shade — a graphic designer, digital artist and creative strategist. My work spans visual identity, advertising creatives, campaigns, publications and digital experiences, with a parallel practice in music and original artwork."}</p>
-            <div className="about-page__portrait" aria-label="Portrait pending; personal portrait asset has not yet been added to the repository"><span>S</span><small>Portrait to be added</small></div>
+            {portrait?.url ? (
+              <div className="about-page__portrait about-page__portrait--image">
+                <Image src={getPublicMediaSrc(portrait.url) ?? portrait.url} alt={portrait.alt || "Portrait of Dharsan ‘Shade’"} fill sizes="(max-width: 700px) 48vw, 280px" unoptimized />
+              </div>
+            ) : (
+              <div className="about-page__portrait" aria-label="Portrait pending; add a public profile image in Website Settings"><span>S</span><small>Portrait to be added</small></div>
+            )}
           </div>
         </header>
         <section className="about-story page-section" aria-labelledby="about-story-title">
@@ -40,10 +54,7 @@ export default async function AboutPage() {
             <h2 id="about-story-title">Concept, craft and communication.</h2>
             <p>{philosophy || "I’m interested in the point where a clear idea meets a strong visual language. Whether it is a brand identity, a campaign, an editorial piece or a digital product, the work should communicate with intention and feel considered in every detail."}</p>
             <p>Alongside independent work through Shade Studios, I have contributed to creative teams and publications through Rotaract, including district-level creative work and club communications.</p>
-            <div className="about-social-links">
-              <a className="text-link" href="https://www.instagram.com/designsdak/" target="_blank" rel="noreferrer">Professional design work <ArrowUpRight size={14} aria-hidden="true" /></a>
-              <a className="text-link" href="https://www.instagram.com/thememorywell/" target="_blank" rel="noreferrer">Digital artwork · The Memory Well <ArrowUpRight size={14} aria-hidden="true" /></a>
-            </div>
+            <div className="about-social-links">{socials.map((social) => <a className="text-link" href={social.href} key={social.href} target="_blank" rel="noreferrer">{social.label} <ArrowUpRight size={14} aria-hidden="true" /></a>)}</div>
           </div>
         </section>
         <section className="method-section page-section" aria-labelledby="method-title">

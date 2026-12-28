@@ -1,13 +1,13 @@
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
-import { getCmsContact, getWebsiteSettings } from "@/lib/payload-data";
+import { getCmsContact, getWebsiteSettings, type CmsWebsiteSettings } from "@/lib/payload-data";
 
 function whatsappUrl(number: string) {
   const digits = number.replace(/\D/g, "");
   return digits ? `https://wa.me/${digits}` : null;
 }
 
-export async function ContactMethods() {
-  const contact = getCmsContact(await getWebsiteSettings());
+export async function ContactMethods({ settings }: { settings?: CmsWebsiteSettings | null }) {
+  const contact = getCmsContact(settings === undefined ? await getWebsiteSettings() : settings);
   const whatsapp = whatsappUrl(contact.whatsappNumber);
   const hasMethods = Boolean(contact.email || whatsapp || contact.socials.length);
 

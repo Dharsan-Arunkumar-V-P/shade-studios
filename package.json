@@ -18,8 +18,7 @@
     "payload:importmap": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc generate:importmap",
     "payload:migrate": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate",
     "payload:migrate:create": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate:create",
-    "payload:migrate:status": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate:status",
-    "payload:create-owner": "tsx scripts/create-owner.ts"
+    "payload:migrate:status": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --use-swc migrate:status"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.91.0",
@@ -31,6 +30,7 @@
     "cross-env": "10.1.0",
     "dotenv": "17.2.3",
     "graphql": "16.15.0",
+    "jose": "5.10.0",
     "lucide-react": "1.96.0",
     "motion": "15.0.3",
     "next": "16.5.3",
