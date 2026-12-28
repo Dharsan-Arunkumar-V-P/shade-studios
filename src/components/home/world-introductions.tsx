@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
 import { studioCapabilities, ventures } from "@/data/ventures";
-import { getFeaturedArtwork, getFeaturedReleases, getFeaturedVideos, getWebsiteSettings } from "@/lib/payload-data";
+import { getFeaturedArtwork, getFeaturedReleases, getFeaturedVideos, getPublicMediaSrc, getWebsiteSettings } from "@/lib/payload-data";
 import { VideoCollection } from "@/components/artist/content-sections";
 
 export async function VentureIntroduction() {
@@ -46,7 +46,7 @@ export async function ArtistIntroduction() {
       <Container className="world-section__inner">
         <Reveal className="artist-intro__art" aria-label={featuredArtwork ? `Featured artwork: ${featuredArtwork.title}` : undefined}>
           <div className="artist-intro__eclipse"><span /></div>
-          {artworkImage?.url ? <div className="artist-intro__artwork"><Image src={new URL(artworkImage.url, "https://shadestudios.me").pathname} alt={artworkImage.alt || featuredArtwork.title} fill sizes="(max-width: 800px) 48vw, 230px" unoptimized /></div> : null}
+          {artworkImage?.url && artworkImage.isPublic && artworkImage._status === "published" ? <div className="artist-intro__artwork"><Image src={getPublicMediaSrc(artworkImage.url) ?? artworkImage.url} alt={artworkImage.alt || featuredArtwork.title} fill sizes="(max-width: 800px) 48vw, 230px" unoptimized /></div> : null}
           <span className="artist-intro__art-label">{featuredArtwork ? featuredArtwork.title : "A SPACE TO EXPLORE"}</span>
           <span className="artist-intro__art-index">S / 02</span>
           <span className="artist-intro__star artist-intro__star--one" />

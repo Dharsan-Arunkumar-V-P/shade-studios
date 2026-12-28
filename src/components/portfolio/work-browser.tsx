@@ -32,7 +32,7 @@ export function WorkBrowser({ initialProjects = projects }: { initialProjects?: 
       </div>
       {visibleProjects.length ? (
         <div className="project-grid">
-          {visibleProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
+          {visibleProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} preload={index === 0} />)}
         </div>
       ) : (
         <div className="work-pending" aria-live="polite">

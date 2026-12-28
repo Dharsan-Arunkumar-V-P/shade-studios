@@ -15,9 +15,9 @@ export const Media: CollectionConfig = {
   labels: { singular: "Media item", plural: "Media Library" },
   admin: {
     useAsTitle: "filename",
-    group: "Publishing",
-    defaultColumns: ["filename", "mediaCategory", "isPublic", "updatedAt"],
-    listSearchableFields: ["filename", "alt", "caption", "description"],
+    group: "Media & Documents",
+    defaultColumns: ["filename", "mediaCategory", "assetKey", "isPublic", "updatedAt"],
+    listSearchableFields: ["filename", "assetKey", "alt", "caption", "description"],
     description: "Uploaded media starts as a draft and private. Publish it and mark it public only when safe for public use.",
   },
   access: {
@@ -39,6 +39,12 @@ export const Media: CollectionConfig = {
     adminThumbnail: "thumbnail",
   },
   hooks: {
+    beforeChange: [({ data }) => {
+      if (typeof data.assetKey === "string") {
+        data.assetKey = data.assetKey.trim().replace(/^\/+/, "") || null;
+      }
+      return data;
+    }],
     afterChange: [revalidateCollection],
     afterDelete: [revalidateCollectionDelete],
     beforeOperation: [({ operation, req }) => {
@@ -59,6 +65,15 @@ export const Media: CollectionConfig = {
     { name: "caption", type: "textarea", maxLength: 1800 },
     { name: "mediaCategory", type: "select", required: true, defaultValue: "image", options: [{ label: "Image / artwork", value: "image" }, { label: "PDF / document", value: "document" }, { label: "Audio", value: "audio" }, { label: "Video", value: "video" }] },
     { name: "description", type: "textarea", maxLength: 1800 },
+    {
+      name: "assetKey",
+      type: "text",
+      unique: true,
+      maxLength: 240,
+      admin: {
+        description: "Optional exact public path from Page Inventory, without the leading slash. A published, public image with this key replaces that website image without a code change.",
+      },
+    },
     { name: "uploadedDate", type: "date", defaultValue: () => new Date().toISOString(), admin: { readOnly: true, date: { pickerAppearance: "dayOnly" } } },
     { name: "isPublic", type: "checkbox", defaultValue: false, admin: { position: "sidebar", description: "Public access requires both this switch and the Published status." } },
   ],
