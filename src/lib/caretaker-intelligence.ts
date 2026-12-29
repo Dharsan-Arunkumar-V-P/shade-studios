@@ -27,12 +27,6 @@ const links = {
   contact: { label: "Get in touch", href: "/contact" },
 } satisfies Record<string, CaretakerLink>;
 
-const caretakerStarterPrompts = [
-  "What's special about The Caretaker?",
-  "What does Shade do?",
-  "Where can I hear the music?",
-] as const;
-
 const CARETAKER_ANNOUNCEMENT = {
   heading: "APP COMING SOON",
   intro: "I'm The Caretaker. I keep an eye on this little universe. Need help finding something?",
@@ -125,5 +119,5 @@ export function getCaretakerReply(question: string, projects: CaretakerProject[]
   };
 }
 
-export { CARETAKER_ANNOUNCEMENT, CaretakerKnownQuestions };
+export { CARETAKER_ANNOUNCEMENT };
 export type { CaretakerQaEntry };

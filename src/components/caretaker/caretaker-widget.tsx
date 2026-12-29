@@ -83,10 +83,15 @@ export function CaretakerWidget({ open, onToggle, projects }: CaretakerWidgetPro
     }
   }, []);
 
+  const handleToggle = useCallback(() => {
+    if (!open) setInviteVisible(false);
+    onToggle();
+  }, [open, onToggle]);
+
   const acceptInvite = useCallback(() => {
     dismissInvite();
-    onToggle();
-  }, [dismissInvite, onToggle]);
+    handleToggle();
+  }, [dismissInvite, handleToggle]);
 
   // Timed proactive invitation — shows once per browsing session, after ~15–20s.
   // Skipped while the panel is open, after dismissal, or when reduced motion is preferred.
@@ -114,10 +119,6 @@ export function CaretakerWidget({ open, onToggle, projects }: CaretakerWidgetPro
 
     return () => window.clearTimeout(timer);
   }, [open, inviteDismissed]);
-
-  useEffect(() => {
-    if (open && inviteVisible) setInviteVisible(false);
-  }, [open, inviteVisible]);
 
   function sendMessage(text: string) {
     const question = text.trim();
@@ -150,7 +151,7 @@ export function CaretakerWidget({ open, onToggle, projects }: CaretakerWidgetPro
               <span className="caretaker-panel__avatar"><CaretakerMark /></span>
               <span><strong>The Caretaker</strong><small>YOUR GUIDE AROUND SHADE STUDIOS</small></span>
             </div>
-            <button className="caretaker-panel__close" type="button" aria-label="Close The Caretaker" onClick={onToggle}><X size={18} /></button>
+            <button className="caretaker-panel__close" type="button" aria-label="Close The Caretaker" onClick={handleToggle}><X size={18} /></button>
           </header>
           <p className="caretaker-panel__announcement">{CARETAKER_ANNOUNCEMENT.heading}</p>
           <div className="caretaker-chat" aria-live="polite" aria-relevant="additions text">
@@ -160,7 +161,7 @@ export function CaretakerWidget({ open, onToggle, projects }: CaretakerWidgetPro
                 {message.links?.length ? (
                   <div className="caretaker-message__links">
                     {message.links.map((link) => (
-                      <Link href={link.href} key={`${message.id}-${link.href}`} onClick={onToggle}>
+                      <Link href={link.href} key={`${message.id}-${link.href}`} onClick={handleToggle}>
                         {link.label}<ArrowUpRight aria-hidden="true" size={13} />
                       </Link>
                     ))}
@@ -221,7 +222,7 @@ export function CaretakerWidget({ open, onToggle, projects }: CaretakerWidgetPro
         aria-label={open ? "Close The Caretaker" : "Meet The Caretaker"}
         aria-expanded={open}
         aria-controls="caretaker-panel"
-        onClick={onToggle}
+        onClick={handleToggle}
       >
         <CaretakerMark />
         <span className="caretaker-trigger__label">{open ? "CLOSE GUIDE" : "THE CARETAKER"}</span>
