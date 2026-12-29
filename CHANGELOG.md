@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29
+- Configured environment variables for authenticated CMS verification (`.env` with Google OAuth client, PostgreSQL, Payload secret).
+- Completed owner Google OAuth flow setup; interactive sign-in pending.
+- Updated PROJECT_STATUS.md to reflect In progress / Not started states for Task 04: Complete authenticated CMS verification.
+- Caretaker widget intelligence module (`lib/caretaker-intelligence.ts`) updated with recent improvements.
+- Verified production build and lint/typecheck pass with latest dependencies.
+
 ## 2026-12-28
 - Added the released `Warmup For Revenge [Ft.Aryanprod] AlefEP x Intruder Fusion` track using the supplied audio filename, and assigned it Butterfly's previous artwork without deleting that asset.
 - Replaced Butterfly's artwork with the newly supplied original image and added a YouTube channel link with its logo to the persistent player.

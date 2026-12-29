@@ -44,10 +44,10 @@
 - GSAP and `@gsap/react` were not added because the current reveal and logo timelines are simple enough for existing Motion and CSS. Lenis was not added because native anchor scrolling and scroll restoration already work; adding another scroll loop would increase accessibility and integration risk without a measured need. Rive remains deferred until a specific interactive vector asset justifies it.
 
 ## In progress
-- Completing owner Google sign-in and authenticated tests for dashboard access, logout, content publishing, asset replacement, and unauthorized-account rejection.
+- Owner Google OAuth configured in `.env`; awaiting interactive sign-in and end-to-end verification (dashboard access, logout, content publishing, asset replacement, unauthorized-account rejection).
 
 ## Not started
-- Live database-backed tests for Google owner login, session revocation, collection access, draft/publish/unpublish, file access and cache invalidation.
+- Live database-backed tests for Google owner login, session revocation, collection access, draft/publish/unpublish, file access and cache invalidation (still **not started**).
 - Approved portrait, résumé PDF, case-study evidence/assets, social profiles and contact details.
 - Full responsive browser sweep and final accessibility review with approved production content.
 - Production PostgreSQL/object storage, backups, provider cost review, deployment and domain connection.

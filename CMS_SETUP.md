@@ -1,6 +1,6 @@
 # Payload CMS — Local Setup & Operations
 
-**Status:** Payload is integrated with the local development database and Google OAuth client configured in the ignored local environment file. The owner has not completed a Google sign-in; no production database, cloud bucket, paid service or deployment has been created.
+**Status:** Payload is integrated with the local development database and Google OAuth client configured in the ignored local environment file. The owner has not completed a Google sign-in; no production database, cloud bucket, paid service or deployment has been created. **Current priority is Task 04 — authenticated CMS verification** (`NEXT_TASK.md`): the owner must sign in at `/admin/login`, verify the dashboard, and complete the end-to-end content publishing/access checks.
 
 ## Architecture
 

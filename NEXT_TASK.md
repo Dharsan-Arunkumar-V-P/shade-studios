@@ -1,5 +1,7 @@
 # Next Task
 
+Status: Task 04 code is complete (dashboard, branding, Google-only login, local OAuth config); interactive owner Google sign-in and end-to-end verification are pending.
+
 **Task 04 — Complete authenticated CMS verification.**
 
 The owner-facing Website Studio dashboard, page-oriented Website Settings tabs, complete-lockup Shade Studios branding, Poppins admin typography, branded Google-only login, and local OAuth configuration are implemented. The supplied original PNG variants are preserved at `public/brand/ss_logo.png` and `public/brand/ss_logo_transparent.png`; the transparent variant supplies the shared display logo, while the black-background original is retained for full-bleed black use. Keep OAuth secrets in the ignored `.env`; never print or commit them. The local callback is `http://localhost:3000/api/auth/google/callback`. If Google OAuth is still in testing mode, the owner must be listed as a consent-screen test user.
