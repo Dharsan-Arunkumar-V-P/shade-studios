@@ -1,23 +1,19 @@
 import type { CollectionConfig } from "payload";
 import { isOwner, ownerOnly } from "../access/owner";
+import { googleSessionStrategy } from "../auth/google";
 
 export const Users: CollectionConfig = {
   slug: "users",
   labels: { singular: "Owner account", plural: "Owner accounts" },
   auth: {
-    tokenExpiration: 60 * 60 * 8,
-    maxLoginAttempts: 5,
-    lockTime: 15 * 60 * 1000,
-    cookies: {
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "Strict",
-    },
+    disableLocalStrategy: { enableFields: true, optionalPassword: true },
+    strategies: [{ name: "google-session", authenticate: googleSessionStrategy }],
   },
   admin: {
     useAsTitle: "email",
     group: false,
     hidden: true,
-    description: "A single owner account. Additional account registration is disabled.",
+    description: "A single owner account authenticated through the authorized Google identity.",
   },
   access: {
     admin: ({ req }) => isOwner(req.user),
@@ -32,6 +28,12 @@ export const Users: CollectionConfig = {
     unlock: ownerOnly,
   },
   fields: [
+    {
+      name: "googleSubject",
+      type: "text",
+      unique: true,
+      admin: { readOnly: true, hidden: true },
+    },
     {
       name: "role",
       type: "select",

@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { navigationItems } from "@/data/navigation";
-import { CrescentMark } from "@/components/celestial/crescent-mark";
+import { BrandLogo } from "@/components/shared/brand-logo";
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link className="brand" href="/" aria-label="Shade — home">
-          <CrescentMark />
-          <span>shade<span className="brand__period">.</span></span>
+        <Link className="brand" href="/" aria-label="Shade Studios — home">
+          <BrandLogo alt="" className="brand__logo" loading="eager" />
         </Link>
 
         <nav className="desktop-nav" aria-label="Primary navigation">

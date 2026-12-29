@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     users: User;
+    'admin-sessions': AdminSession;
     portfolio: Portfolio;
     music: Music;
     artwork: Artwork;
@@ -82,6 +83,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    'admin-sessions': AdminSessionsSelect<false> | AdminSessionsSelect<true>;
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
     music: MusicSelect<false> | MusicSelect<true>;
     artwork: ArtworkSelect<false> | ArtworkSelect<true>;
@@ -133,13 +135,14 @@ export interface UserAuthOperations {
   };
 }
 /**
- * A single owner account. Additional account registration is disabled.
+ * A single owner account authenticated through the authorized Google identity.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
+  googleSubject?: string | null;
   /**
    * Owner-only role; cannot be changed in the dashboard.
    */
@@ -165,7 +168,19 @@ export interface User {
   collection: 'users';
 }
 /**
- * Evidence-led case studies. Publish only verified project information.
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-sessions".
+ */
+export interface AdminSession {
+  id: number;
+  tokenHash: string;
+  user: number | User;
+  expiresAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Legacy portfolio records are retained for data safety. Public case studies are code-owned; replace their images in the Media Library using the Page Inventory asset keys.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "portfolio".
@@ -210,6 +225,7 @@ export interface Portfolio {
     | 'Campaigns'
     | 'Editorial'
     | 'Rotaract Creative Work'
+    | 'Digital Art'
     | 'Experiments';
   world?: ('venture' | 'artist') | null;
   coverImage: number | Media;
@@ -245,7 +261,7 @@ export interface Portfolio {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Uploaded media is private by default. Mark public only when safe for public use.
+ * Uploaded media starts as a draft and private. Publish it and mark it public only when safe for public use.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -259,13 +275,18 @@ export interface Media {
   caption?: string | null;
   mediaCategory: 'image' | 'document' | 'audio' | 'video';
   description?: string | null;
+  /**
+   * Optional exact public path from Page Inventory, without the leading slash. A published, public image with this key replaces that website image without a code change.
+   */
+  assetKey?: string | null;
   uploadedDate?: string | null;
   /**
-   * Required for unauthenticated public pages to read this media file.
+   * Public access requires both this switch and the Published status.
    */
   isPublic?: boolean | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
   url?: string | null;
   thumbnailURL?: string | null;
   filename?: string | null;
@@ -381,9 +402,6 @@ export interface Video {
   title: string;
   description?: string | null;
   youtubeURL: string;
-  /**
-   * Optional; the public player derives this securely from the validated video URL.
-   */
   youtubeVideoID?: string | null;
   thumbnail?: (number | null) | Media;
   category: 'Music Video' | 'Promotional Video' | 'Interview' | 'Creative Process' | 'Project Showcase' | 'Other';
@@ -458,6 +476,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'admin-sessions';
+        value: number | AdminSession;
+      } | null)
+    | ({
         relationTo: 'portfolio';
         value: number | Portfolio;
       } | null)
@@ -528,6 +550,7 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  googleSubject?: T;
   role?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -546,6 +569,17 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-sessions_select".
+ */
+export interface AdminSessionsSelect<T extends boolean = true> {
+  tokenHash?: T;
+  user?: T;
+  expiresAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -707,10 +741,12 @@ export interface MediaSelect<T extends boolean = true> {
   caption?: T;
   mediaCategory?: T;
   description?: T;
+  assetKey?: T;
   uploadedDate?: T;
   isPublic?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
   url?: T;
   thumbnailURL?: T;
   filename?: T;
@@ -793,46 +829,36 @@ export interface WebsiteSetting {
   id: number;
   homepage?: {
     heroHeading?: string | null;
+    heroPosition?: string | null;
     heroIntroduction?: string | null;
     heroBody?: string | null;
+    selectedWorkHeading?: string | null;
+    selectedWorkDescription?: string | null;
+    ventureIntroduction?: string | null;
+    artistIntroduction?: string | null;
     profileImage?: (number | null) | Media;
-    /**
-     * The public résumé link appears only when its document is published and explicitly public.
-     */
     resumeDocument?: (number | null) | Document;
   };
-  contact?: {
-    email?: string | null;
-    /**
-     * International digits with optional +; this is displayed publicly.
-     */
-    whatsappNumber?: string | null;
-    socialLinks?:
-      | {
-          label: string;
-          url: string;
-          id?: string | null;
-        }[]
-      | null;
-    instagramURL?: string | null;
-    youtubeChannelURL?: string | null;
-    spotifyArtistURL?: string | null;
-  };
-  featured?: {
-    portfolioProjects?: (number | Portfolio)[] | null;
-    musicReleases?: (number | Music)[] | null;
-    artwork?: (number | Artwork)[] | null;
-    videos?: (number | Video)[] | null;
-  };
   about?: {
+    pageHeadingLead?: string | null;
+    pageHeadingEmphasis?: string | null;
     /**
      * Use approved, first-person biography only. Do not add unverified qualifications or employment history.
      */
     biography?: string | null;
+    homepageTeaser?: string | null;
     creativePhilosophy?: string | null;
     resumeDocument?: (number | null) | Document;
   };
+  work?: {
+    pageHeadingLead?: string | null;
+    pageHeadingEmphasis?: string | null;
+    pageIntroduction?: string | null;
+  };
   venture?: {
+    pageHeadingLead?: string | null;
+    pageHeadingEmphasis?: string | null;
+    pageIntroduction?: string | null;
     shadeStudiosPositioning?: string | null;
     shadeStudiosDescription?: string | null;
     capabilities?:
@@ -848,10 +874,52 @@ export interface WebsiteSetting {
     futureVenturesNote?: string | null;
   };
   artist?: {
+    pageHeadingFirstLine?: string | null;
+    pageHeadingSecondLine?: string | null;
+    pageHeadingEmphasis?: string | null;
     introduction?: string | null;
     philosophy?: string | null;
   };
+  contact?: {
+    pageHeadingLead?: string | null;
+    pageHeadingEmphasis?: string | null;
+    pageIntroduction?: string | null;
+    privacyNote?: string | null;
+    email?: string | null;
+    /**
+     * International digits with optional +; this is displayed publicly.
+     */
+    whatsappNumber?: string | null;
+    /**
+     * Links shown on the About, Artist, Contact and footer routes.
+     */
+    socialLinks?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+    instagramURL?: string | null;
+    youtubeChannelURL?: string | null;
+    spotifyArtistURL?: string | null;
+  };
+  seo?: {
+    siteName?: string | null;
+    siteTitle?: string | null;
+    siteDescription?: string | null;
+    /**
+     * Optional public image for social previews. The upload must be published and marked public in the Media Library.
+     */
+    socialImage?: (number | null) | Media;
+  };
   footerContent?: string | null;
+  featured?: {
+    portfolioProjects?: (number | Portfolio)[] | null;
+    musicReleases?: (number | Music)[] | null;
+    artwork?: (number | Artwork)[] | null;
+    videos?: (number | Video)[] | null;
+  };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -865,45 +933,39 @@ export interface WebsiteSettingsSelect<T extends boolean = true> {
     | T
     | {
         heroHeading?: T;
+        heroPosition?: T;
         heroIntroduction?: T;
         heroBody?: T;
+        selectedWorkHeading?: T;
+        selectedWorkDescription?: T;
+        ventureIntroduction?: T;
+        artistIntroduction?: T;
         profileImage?: T;
         resumeDocument?: T;
-      };
-  contact?:
-    | T
-    | {
-        email?: T;
-        whatsappNumber?: T;
-        socialLinks?:
-          | T
-          | {
-              label?: T;
-              url?: T;
-              id?: T;
-            };
-        instagramURL?: T;
-        youtubeChannelURL?: T;
-        spotifyArtistURL?: T;
-      };
-  featured?:
-    | T
-    | {
-        portfolioProjects?: T;
-        musicReleases?: T;
-        artwork?: T;
-        videos?: T;
       };
   about?:
     | T
     | {
+        pageHeadingLead?: T;
+        pageHeadingEmphasis?: T;
         biography?: T;
+        homepageTeaser?: T;
         creativePhilosophy?: T;
         resumeDocument?: T;
+      };
+  work?:
+    | T
+    | {
+        pageHeadingLead?: T;
+        pageHeadingEmphasis?: T;
+        pageIntroduction?: T;
       };
   venture?:
     | T
     | {
+        pageHeadingLead?: T;
+        pageHeadingEmphasis?: T;
+        pageIntroduction?: T;
         shadeStudiosPositioning?: T;
         shadeStudiosDescription?: T;
         capabilities?:
@@ -921,10 +983,49 @@ export interface WebsiteSettingsSelect<T extends boolean = true> {
   artist?:
     | T
     | {
+        pageHeadingFirstLine?: T;
+        pageHeadingSecondLine?: T;
+        pageHeadingEmphasis?: T;
         introduction?: T;
         philosophy?: T;
       };
+  contact?:
+    | T
+    | {
+        pageHeadingLead?: T;
+        pageHeadingEmphasis?: T;
+        pageIntroduction?: T;
+        privacyNote?: T;
+        email?: T;
+        whatsappNumber?: T;
+        socialLinks?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+        instagramURL?: T;
+        youtubeChannelURL?: T;
+        spotifyArtistURL?: T;
+      };
+  seo?:
+    | T
+    | {
+        siteName?: T;
+        siteTitle?: T;
+        siteDescription?: T;
+        socialImage?: T;
+      };
   footerContent?: T;
+  featured?:
+    | T
+    | {
+        portfolioProjects?: T;
+        musicReleases?: T;
+        artwork?: T;
+        videos?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

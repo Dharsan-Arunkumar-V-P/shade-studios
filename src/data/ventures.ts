@@ -25,9 +25,9 @@ export const ventures = {
   },
   caretaker: {
     name: "The Caretaker",
-    type: "Product concept",
+    type: "Navigation companion",
     description:
-      "A personal AI assistant concept designed to help people interact with and manage their computer workflows. The concept is in development; no unimplemented capabilities are implied.",
+      "A small on-site guide that helps visitors find Shade’s work, music, services and background. Its navigation intelligence runs locally; an AI-powered extension remains a future possibility.",
     href: "",
   },
 } as const;

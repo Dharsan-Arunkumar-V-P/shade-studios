@@ -1,15 +1,12 @@
 import Image from "next/image";
 import { ArrowUpRight, Disc3, Play } from "lucide-react";
+import { CookieGatedEmbed } from "@/components/privacy/cookie-consent";
 import { getInstagramEmbedUrl, getYouTubeEmbedUrl } from "@/lib/safe-urls";
-import type { CmsArtwork, CmsMedia, CmsRelease, CmsVideo } from "@/lib/payload-data";
+import { getPublicMediaSrc, type CmsArtwork, type CmsMedia, type CmsRelease, type CmsVideo } from "@/lib/payload-data";
 
 function mediaPath(media: CmsMedia | number | null | undefined) {
-  if (!media || typeof media !== "object" || !media.url) return null;
-  try {
-    return new URL(media.url, "https://shadestudios.me").pathname;
-  } catch {
-    return null;
-  }
+  if (!media || typeof media !== "object" || !media.url || !media.isPublic || media._status !== "published") return null;
+  return getPublicMediaSrc(media.url);
 }
 
 function ArtworkCard({ artwork }: { artwork: CmsArtwork }) {
@@ -23,7 +20,7 @@ function ArtworkCard({ artwork }: { artwork: CmsArtwork }) {
       </div>
       <div className="artist-art-card__caption"><div><p className="eyebrow">{artwork.category}</p><h3>{artwork.title}</h3></div>{artwork.instagramPostURL ? <a href={artwork.instagramPostURL} target="_blank" rel="noreferrer" aria-label={`View ${artwork.title} on Instagram`}><ArrowUpRight size={16} /></a> : null}</div>
       {artwork.description ? <p className="artist-art-card__description">{artwork.description}</p> : null}
-      {embed ? <details className="instagram-embed"><summary>View Instagram post</summary><iframe src={embed} title={`Instagram post: ${artwork.title}`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></details> : null}
+      {embed ? <details className="instagram-embed"><summary>View Instagram post</summary><CookieGatedEmbed src={embed} title={`Instagram post: ${artwork.title}`} /></details> : null}
       {artwork.instagramPostURL && artwork.instagramCaption ? <p className="artist-art-card__caption-fallback">{artwork.instagramCaption}</p> : null}
     </article>
   );
@@ -81,7 +78,7 @@ export function VideoCollection({ videos }: { videos: CmsVideo[] }) {
                 </span>
                 <span className="video-card__title"><span className="eyebrow">{video.category}</span><strong>{video.title}</strong></span>
               </summary>
-              {embedURL ? <iframe src={embedURL} title={video.title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen /> : null}
+              {embedURL ? <CookieGatedEmbed src={embedURL} title={video.title} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" /> : null}
             </details>
             {video.description ? <p>{video.description}</p> : null}
             <a className="text-link" href={video.youtubeURL} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight size={14} aria-hidden="true" /></a>
