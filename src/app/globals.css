@@ -1,3 +1,4 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -6,8 +7,8 @@
   --color-champagne: #f0d58e;
   --color-lavender: #b69aff;
   --color-electric-purple: #8a5bff;
-  --font-display: var(--font-poppins), "Poppins", sans-serif;
-  --font-sans: var(--font-poppins), "Poppins", sans-serif;
+  --font-display: "Sugo Display", var(--font-poppins), sans-serif;
+  --font-sans: "Montserrat", var(--font-poppins), sans-serif;
   --breakpoint-xs: 24rem;
 }
 
@@ -1373,4 +1374,19 @@ h1, h2, h3, h4 { font-family: var(--font-poppins), "Poppins", sans-serif; }
 @media (max-width: 360px) {
   .music-widget { width: calc(100vw - 6.5rem); }
   .music-widget__dock-copy .eyebrow { letter-spacing: .07em; }
+}
+
+
+/* Typography refinement â€” larger, clearer desktop reading with Montserrat throughout.
+   Existing italic treatments remain italic; only the type family changes. */
+@media (min-width: 1101px) {
+  body { font-size: 17px; }
+  .desktop-nav a { font-size: .82rem; }
+  .eyebrow { font-size: .72rem; }
+  .hero__detail, .section-heading__description { font-size: 1.05rem; }
+  .project-card__details > p { font-size: .92rem; }
+  .capability-row p { font-size: .94rem; }
+  .world-section__copy > p:not(.eyebrow) { font-size: 1.08rem; }
+  .page-intro__bottom > p, .case-study-template__summary { font-size: 1.08rem; }
+  .case-study-template__section > div { font-size: 1rem; }
 }

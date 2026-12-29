@@ -173,7 +173,7 @@ export const projects: Project[] = [
     lifecycle: "Live",
     world: "venture",
     overview:
-      "Mitbots is named on the current résumé as a software and design internship from February 2026 to April 2026. The poster presents three services — software development, UI/UX design and web applications — with the studio mark, phone, email and mitbots.in.",
+      "A promotional poster created for Mitbots to present its digital services through a single visual. The design brings software development, UI/UX design and web applications together using a clear hierarchy, service-led visuals and a consistent brand treatment.",
     objective: "Explain what the studio offers in one poster, using the existing red Mitbots mark.",
     creativeDirection:
       "A dark field, a large white-and-red headline, and a glass panel of three line icons. The layout stays corporate and readable rather than illustrative.",
