@@ -160,16 +160,12 @@ export function MusicPlayer({ tracks = [], open, onToggle }: MusicPlayerProps) {
         <button className="music-widget__dock-play" type="button"
           aria-label={player.isPlaying ? "Pause music" : "Play music"}
           onClick={player.togglePlayback} disabled={!player.trackCount}>
-          {player.isPlaying ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
+          {player.isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
         </button>
         <button className="music-widget__trigger music-widget__trigger--minimal" type="button"
           aria-expanded={open} aria-controls="music-widget-panel"
-          aria-label={open ? "Close music player" : "Open listening room"} onClick={onToggle}>
-          <span className="music-widget__dock-copy">
-            <span className="eyebrow">SHADE STUDIOS</span>
-            <strong>{player.track?.title ?? "Listening room"}</strong>
-          </span>
-          <ChevronUp className="music-widget__expand" size={16} aria-hidden="true" />
+          aria-label={open ? "Close full music player" : "Expand full music player"} onClick={onToggle}>
+          <ChevronUp className="music-widget__expand" size={14} aria-hidden="true" />
         </button>
       </div>
     </aside>
