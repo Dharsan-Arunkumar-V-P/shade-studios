@@ -10,7 +10,7 @@ export function Hero() {
       <Container className="hero__inner">
         <div className="hero__copy">
           <p className="eyebrow hero__eyebrow"><span className="eyebrow-dot" /> SHADE STUDIOS <span className="eyebrow-divider">/</span> CREATIVE PRACTICE</p>
-          <h1 id="hero-title" className="hero__statement"><span>I overthink,</span><span>so you don&apos;t have to<span className="hero__full-stop">!</span></span></h1>
+          <h1 id="hero-title" className="hero__statement"><span>I overthink<span className="hero__full-stop">.</span></span><em>so you don&apos;t have to<span className="hero__full-stop">!</span></em></h1>
           <HeroRotator />
           <div className="hero__actions">
             <ButtonLink href="/about" className="hero__primary">About me <ArrowUpRight aria-hidden="true" size={16} /></ButtonLink>

@@ -1411,3 +1411,75 @@ h1, h2, h3, h4 { font-family: var(--font-poppins), "Poppins", sans-serif; }
   .hero__statement { font-size: clamp(1.95rem, 8vw, 2.5rem); }
   .hero__identity-line, .hero__discipline-line { font-size: .9rem; gap: .35em; }
 }
+
+/* Responsive type scale and refined hero hierarchy */
+html { font-size: clamp(16px, 1vw, 18px); }
+body { font-size: 1rem; line-height: 1.7; }
+p, li { font-size: max(1rem, 16px); line-height: 1.7; }
+.eyebrow { font-size: clamp(.72rem, .78vw, .82rem); letter-spacing: .13em; }
+.desktop-nav a { font-size: clamp(.88rem, .9vw, 1rem); }
+.button-link { min-height: 52px; padding: .9rem 1.35rem; font-size: .9rem; }
+.section-heading__description,
+.page-intro__bottom > p,
+.about-preview__copy > p:not(.eyebrow),
+.world-section__copy > p:not(.eyebrow),
+.contact-callout__inner > div:first-child > p:not(.eyebrow) {
+  font-size: clamp(1rem, 1.05vw, 1.12rem);
+  line-height: 1.75;
+}
+.hero__statement {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .035em;
+  width: 100%;
+  max-width: 100%;
+  margin: clamp(2rem, 5vh, 3.6rem) 0 1.25rem -.035em;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 3.45vw, 4.65rem);
+  font-weight: 400;
+  letter-spacing: -.065em;
+  line-height: .99;
+}
+.hero__statement > span,
+.hero__statement > em {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.hero__statement > em {
+  color: var(--champagne);
+  font-style: italic;
+  font-weight: 400;
+  text-shadow: 0 0 22px rgb(235 212 154 / 13%);
+}
+.hero__full-stop { color: var(--champagne); }
+.hero__intro-rotator { margin-top: clamp(1.35rem, 2.2vw, 2rem); min-height: 5.8rem; gap: .55rem; }
+.hero__identity-line,
+.hero__discipline-line {
+  font-size: clamp(1.15rem, 1.55vw, 1.65rem);
+  line-height: 1.35;
+}
+.hero__discipline { min-width: 0; }
+.hero__actions { margin-top: clamp(1.5rem, 2.2vw, 2.25rem); gap: .9rem; }
+.hero__actions .button-link { min-height: 56px; padding-inline: 1.45rem; font-size: .92rem; }
+.hero__footnote { min-height: 76px; font-size: .75rem; letter-spacing: .075em; }
+@media (min-width: 1500px) {
+  .hero__statement { font-size: clamp(4rem, 3.25vw, 5.15rem); }
+}
+@media (max-width: 1100px) {
+  .hero__statement { font-size: clamp(2.2rem, 3.55vw, 3.45rem); }
+  .hero__identity-line, .hero__discipline-line { font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
+}
+@media (max-width: 760px) {
+  .hero__statement { font-size: clamp(1.95rem, 6.6vw, 3.15rem); line-height: 1.02; }
+  .hero__identity-line, .hero__discipline-line { font-size: clamp(1rem, 3.5vw, 1.25rem); white-space: normal; }
+  .hero__intro-rotator { min-height: 5rem; }
+  .hero__actions .button-link { min-height: 52px; }
+}
+@media (max-width: 420px) {
+  .hero__statement { font-size: clamp(1.65rem, 6.7vw, 2rem); letter-spacing: -.06em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__identity, .hero__discipline { animation: none; }
+}
