@@ -1,20 +1,19 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { homeCopy, siteConfig } from "@/data/site";
+import { siteConfig } from "@/data/site";
 import { Container } from "@/components/shared/container";
 import { ButtonLink } from "@/components/shared/button-link";
-import { getHeroCopy, getWebsiteSettings } from "@/lib/payload-data";
+import { getWebsiteSettings } from "@/lib/payload-data";
+import { HeroRotator } from "@/components/home/hero-rotator";
 
 export async function Hero() {
   const settings = await getWebsiteSettings();
-  const hero = getHeroCopy(settings);
   return (
     <section className="hero" aria-labelledby="hero-title">
       <Container className="hero__inner">
         <div className="hero__copy">
           <p className="eyebrow hero__eyebrow"><span className="eyebrow-dot" /> SHADE STUDIOS <span className="eyebrow-divider">/</span> CREATIVE PRACTICE</p>
-          <h1 id="hero-title" className="hero__statement">I overthink,<br /><em>so you don&apos;t</em><br />have to<span className="hero__full-stop">!</span></h1>
-          <p className="hero__position">Graphic Design × Branding × Creative Strategy</p>
-          <p className="hero__detail">{hero.body || homeCopy.introduction}</p>
+          <h1 id="hero-title" className="hero__statement"><span>I overthink,</span><span>so you don&apos;t have to<span className="hero__full-stop">!</span></span></h1>
+          <HeroRotator />
           <div className="hero__actions">
             <ButtonLink href="/about" className="hero__primary">About me <ArrowUpRight aria-hidden="true" size={16} /></ButtonLink>
             <ButtonLink href="#work" className="hero__secondary">Explore my work <ArrowDown aria-hidden="true" size={16} /></ButtonLink>
