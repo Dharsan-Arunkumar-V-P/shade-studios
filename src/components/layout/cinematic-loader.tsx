@@ -42,14 +42,9 @@ export function CinematicLoader({ mode = "transition" }: CinematicLoaderProps) {
       aria-label="Loading Shade Studios"
     >
       <div className="shade-cinematic-loader__stage">
-        <span className="shade-cinematic-loader__glow" aria-hidden="true" />
-        <span className="shade-cinematic-loader__orbit shade-cinematic-loader__orbit--outer" aria-hidden="true" />
-        <span className="shade-cinematic-loader__orbit shade-cinematic-loader__orbit--inner" aria-hidden="true" />
         <div className="shade-cinematic-loader__wordmark-window">
           <BrandLogo alt="" className="shade-cinematic-loader__wordmark" loading="eager" />
         </div>
-        <p className="shade-cinematic-loader__caption" aria-hidden="true">A CREATIVE PRACTICE IN MOTION</p>
-        <span className="shade-cinematic-loader__progress" aria-hidden="true"><span /></span>
       </div>
     </div>
   );

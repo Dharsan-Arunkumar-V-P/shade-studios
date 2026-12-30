@@ -46,8 +46,8 @@ function CaretakerMark() {
       <ellipse cx="36" cy="45" rx="34" ry="35" fill="url(#caretaker-aura)" />
       <path
         className="caretaker-mark__cloak"
-        d="M36 5c-14.4 0-24 11.4-24 27v18c-4.6 6.3-7.1 12.8-6.7 19.3 4.1 2.5 8.2 1.1 12.1-2.1 4.4 5.2 9.2 6.4 14.6 2.7 4.8 4.1 10.1 3.5 15.3-1.7 5 3.3 9.8 3.4 14.2.2.4-6.1-2-12.4-6.5-18.7V32C60 16.2 50.4 5 36 5Z"
-        fill="url(#caretaker-cloak)"
+        d="M36 5 25 18 16 13 18 29C10 35 9 49 14 60l-7 12 16-5 13 9 13-9 16 5-7-12c5-11 4-25-4-31l2-16-9 5Z"
+        fill="url(#caretaker-cloak)" stroke="#a987e6" strokeWidth="1.8"
       />
       <path d="M17 36c0-12.3 7.6-21.2 19-21.2S55 23.7 55 36v7.2c-5.1 6.5-12.1 9.8-19 9.8s-13.9-3.3-19-9.8V36Z" fill="#15111d" />
       <g className="caretaker-mark__eyes" fill="#f7dda0">

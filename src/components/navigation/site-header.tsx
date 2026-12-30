@@ -2,8 +2,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { navigationItems } from "@/data/navigation";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { getPublicResume } from "@/lib/payload-data";
+import { ResumeCTA } from "@/components/shared/resume-cta";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const resume = await getPublicResume();
   return (
     <header className="site-header">
       <div className="container site-header__inner">
@@ -19,6 +22,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <div className="site-header__resume"><ResumeCTA document={resume} /></div>
 
         <details className="mobile-nav">
           <summary aria-label="Toggle navigation menu">

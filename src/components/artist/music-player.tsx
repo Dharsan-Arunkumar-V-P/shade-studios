@@ -56,7 +56,6 @@ export function MusicPlayer({ tracks = [], open, onToggle }: MusicPlayerProps) {
 
   const releaseStatus = player.track?.releaseStatus;
   const isExclusiveDemo = releaseStatus === "Unreleased Demo";
-  const dockStatus = isExclusiveDemo ? "UNRELEASED DEMO" : releaseStatus?.toUpperCase() ?? "NO TRACK SELECTED";
 
   return (
     <aside className={`music-widget${open ? " is-open" : ""}`} aria-label="Shade Studios music player">
@@ -157,31 +156,20 @@ export function MusicPlayer({ tracks = [], open, onToggle }: MusicPlayerProps) {
           {player.playError ? <p className="music-widget__error" role="status">Playback was blocked or the audio file could not be played. Press Play to try again.</p> : null}
         </section>
       ) : null}
-      <div className="music-widget__dock">
-        <button
-          className="music-widget__dock-play"
-          type="button"
+      <div className="music-widget__dock music-widget__dock--minimal">
+        <button className="music-widget__dock-play" type="button"
           aria-label={player.isPlaying ? "Pause music" : "Play music"}
-          onClick={player.togglePlayback}
-          disabled={!player.trackCount}
-        >
-          {player.isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+          onClick={player.togglePlayback} disabled={!player.trackCount}>
+          {player.isPlaying ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
         </button>
-        <button
-          className="music-widget__trigger"
-          type="button"
-          aria-expanded={open}
-          aria-controls="music-widget-panel"
-          aria-label={open ? "Close music player" : "Open music player"}
-          onClick={onToggle}
-        >
-          <AlbumArtwork track={player.track} className="music-widget__dock-artwork" sizes="40px" />
+        <button className="music-widget__trigger music-widget__trigger--minimal" type="button"
+          aria-expanded={open} aria-controls="music-widget-panel"
+          aria-label={open ? "Close music player" : "Open listening room"} onClick={onToggle}>
           <span className="music-widget__dock-copy">
-            <span className="eyebrow">LISTEN / SHADE STUDIOS</span>
-            <strong>{player.track?.title ?? "A listening room"}</strong>
-            <small>{player.track ? dockStatus : "No tracks configured yet"}</small>
+            <span className="eyebrow">SHADE STUDIOS</span>
+            <strong>{player.track?.title ?? "Listening room"}</strong>
           </span>
-          <ChevronUp className="music-widget__expand" size={17} aria-hidden="true" />
+          <ChevronUp className="music-widget__expand" size={16} aria-hidden="true" />
         </button>
       </div>
     </aside>
