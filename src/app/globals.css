@@ -1483,3 +1483,123 @@ p, li { font-size: max(1rem, 16px); line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) {
   .hero__identity, .hero__discipline { animation: none; }
 }
+
+
+/* Final proportion pass: restrained wordmark and a truly compact music control. */
+.site-header .brand__logo {
+  width: clamp(7.25rem, 9vw, 8.25rem);
+  height: auto;
+}
+.music-widget {
+  width: auto;
+}
+.music-widget__dock--minimal {
+  width: auto;
+  min-height: 0;
+  gap: .35rem;
+  padding: .35rem;
+}
+.music-widget__dock--minimal .music-widget__dock-play {
+  width: 40px;
+  height: 40px;
+}
+.music-widget__trigger--minimal {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+}
+.music-widget__trigger--minimal .music-widget__dock-copy {
+  display: none;
+}
+.music-widget__trigger--minimal .music-widget__expand {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 700px) {
+  .site-header .brand__logo {
+    width: clamp(6.5rem, 28vw, 7.5rem);
+  }
+  .music-widget {
+    width: auto;
+    left: max(.75rem, env(safe-area-inset-left));
+  }
+  .music-widget__dock--minimal {
+    min-height: 0;
+    gap: .25rem;
+    padding: .3rem;
+  }
+  .music-widget__dock--minimal .music-widget__dock-play {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Final hero hierarchy: one display face, one clear scale contrast */
+.hero h1.hero__statement {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .08em;
+  width: 100%;
+  max-width: 100%;
+  margin: clamp(2rem, 4.5vh, 3.25rem) 0 1.35rem -.025em;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 5.1vw, 6.2rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: .94;
+}
+.hero h1.hero__statement > span {
+  display: block;
+  max-width: 100%;
+  font-size: 1em;
+  font-weight: 500;
+  font-style: normal;
+  white-space: nowrap;
+}
+.hero h1.hero__statement > em {
+  display: block;
+  max-width: 100%;
+  margin-left: .035em;
+  color: var(--champagne);
+  font-size: .68em;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+.hero h1.hero__statement .hero__full-stop { color: var(--champagne); }
+.hero__identity-line,
+.hero__discipline-line {
+  font-size: clamp(1.05rem, 1.25vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+.hero__identity { font-weight: 650; }
+.hero__discipline { font-weight: 500; }
+@media (max-width: 1100px) {
+  .hero h1.hero__statement { font-size: clamp(3rem, 5.6vw, 4.5rem); }
+  .hero h1.hero__statement > em { font-size: .7em; }
+}
+@media (max-width: 760px) {
+  .hero h1.hero__statement {
+    font-size: clamp(2.6rem, 9vw, 4rem);
+    line-height: .98;
+    gap: .1em;
+  }
+  .hero h1.hero__statement > span,
+  .hero h1.hero__statement > em {
+    white-space: normal;
+    max-width: 100%;
+  }
+  .hero h1.hero__statement > em { font-size: .76em; }
+  .hero__identity-line, .hero__discipline-line {
+    font-size: clamp(1rem, 3.8vw, 1.2rem);
+  }
+}
+@media (max-width: 420px) {
+  .hero h1.hero__statement { font-size: clamp(2.25rem, 9.2vw, 2.8rem); }
+}
