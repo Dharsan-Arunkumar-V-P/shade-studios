@@ -33,28 +33,45 @@ function CaretakerMark() {
   return (
     <svg className="caretaker-mark" viewBox="0 0 72 84" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="caretaker-cloak" x1="12" y1="8" x2="58" y2="77" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#fffdf7" />
-          <stop offset=".68" stopColor="#ead8b0" />
-          <stop offset="1" stopColor="#b79bdc" />
+        <linearGradient id="caretaker-mask" x1="20" y1="8" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#fffdf8" />
+          <stop offset=".6" stopColor="#ece1cb" />
+          <stop offset="1" stopColor="#c9b7e6" />
+        </linearGradient>
+        <linearGradient id="caretaker-cloak" x1="16" y1="40" x2="58" y2="82" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#1c1630" />
+          <stop offset=".6" stopColor="#120e20" />
+          <stop offset="1" stopColor="#0a0813" />
         </linearGradient>
         <radialGradient id="caretaker-aura">
-          <stop stopColor="#a57bff" stopOpacity=".68" />
+          <stop stopColor="#a57bff" stopOpacity=".46" />
           <stop offset="1" stopColor="#a57bff" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <ellipse cx="36" cy="45" rx="34" ry="35" fill="url(#caretaker-aura)" />
+      <ellipse className="caretaker-mark__aura" cx="36" cy="46" rx="34" ry="35" fill="url(#caretaker-aura)" />
       <path
         className="caretaker-mark__cloak"
-        d="M36 5 25 18 16 13 18 29C10 35 9 49 14 60l-7 12 16-5 13 9 13-9 16 5-7-12c5-11 4-25-4-31l2-16-9 5Z"
-        fill="url(#caretaker-cloak)" stroke="#a987e6" strokeWidth="1.8"
+        d="M22 36c-8 8-11 22-8 38l6-5 4 7 6-6 6 8 7-8 6 6 4-7 6 5c3-16 0-30-8-38Z"
+        fill="url(#caretaker-cloak)"
+        stroke="#9b7be0"
+        strokeOpacity=".55"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
       />
-      <path d="M17 36c0-12.3 7.6-21.2 19-21.2S55 23.7 55 36v7.2c-5.1 6.5-12.1 9.8-19 9.8s-13.9-3.3-19-9.8V36Z" fill="#15111d" />
-      <g className="caretaker-mark__eyes" fill="#f7dda0">
-        <ellipse cx="28.5" cy="38.5" rx="2.2" ry="4" />
-        <ellipse cx="43.5" cy="38.5" rx="2.2" ry="4" />
+      <path className="caretaker-mark__horn" d="M25 21c-7-6-12-13-13-19 8 4 15 10 19 17Z" fill="url(#caretaker-mask)" stroke="#c9b7e6" strokeWidth=".8" />
+      <path className="caretaker-mark__horn" d="M47 21c7-6 12-13 13-19-8 4-15 10-19 17Z" fill="url(#caretaker-mask)" stroke="#c9b7e6" strokeWidth=".8" />
+      <path
+        className="caretaker-mark__mask"
+        d="M36 9c-11.6 0-18 8.4-18 18.6C18 38.4 25.8 46 36 46s18-7.6 18-18.4C54 17.4 47.6 9 36 9Z"
+        fill="url(#caretaker-mask)"
+      />
+      <g className="caretaker-mark__eyes">
+        <ellipse cx="28.6" cy="29" rx="3.4" ry="6.6" fill="#0b0913" />
+        <ellipse cx="43.4" cy="29" rx="3.4" ry="6.6" fill="#0b0913" />
+        <ellipse cx="28.6" cy="29.6" rx="1.5" ry="3.1" fill="#d9c6ff" />
+        <ellipse cx="43.4" cy="29.6" rx="1.5" ry="3.1" fill="#d9c6ff" />
       </g>
-      <path d="M36 55c-2.8 5.3-2.8 8.7 0 10.1 2.8-1.4 2.8-4.8 0-10.1Z" fill="#a987e6" opacity=".9" />
+      <path d="M36 57c-2.6 5-2.6 8.4 0 9.8 2.6-1.4 2.6-4.8 0-9.8Z" fill="#b79bdc" opacity=".85" />
     </svg>
   );
 }

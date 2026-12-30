@@ -12,7 +12,7 @@ export async function Hero() {
       <Container className="hero__inner">
         <div className="hero__copy">
           <p className="eyebrow hero__eyebrow"><span className="eyebrow-dot" /> SHADE STUDIOS <span className="eyebrow-divider">/</span> CREATIVE PRACTICE</p>
-          <h1 id="hero-title" className="hero__statement">I overthink,<br /><em>so you don&apos;t</em><br />have to<span className="hero__full-stop">.</span></h1>
+          <h1 id="hero-title" className="hero__statement">I overthink,<br /><em>so you don&apos;t</em><br />have to<span className="hero__full-stop">!</span></h1>
           <p className="hero__position">Graphic Design × Branding × Creative Strategy</p>
           <p className="hero__detail">{hero.body || homeCopy.introduction}</p>
           <div className="hero__actions">
