@@ -2,11 +2,9 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Container } from "@/components/shared/container";
 import { ButtonLink } from "@/components/shared/button-link";
-import { getWebsiteSettings } from "@/lib/payload-data";
 import { HeroRotator } from "@/components/home/hero-rotator";
 
-export async function Hero() {
-  const settings = await getWebsiteSettings();
+export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <Container className="hero__inner">
