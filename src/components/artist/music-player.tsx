@@ -165,7 +165,13 @@ export function MusicPlayer({ tracks = [], open, onToggle }: MusicPlayerProps) {
         <button className="music-widget__trigger music-widget__trigger--minimal" type="button"
           aria-expanded={open} aria-controls="music-widget-panel"
           aria-label={open ? "Close full music player" : "Expand full music player"} onClick={onToggle}>
-          <ChevronUp className="music-widget__expand" size={14} aria-hidden="true" />
+          <span className="music-widget__dock-copy">
+            <strong>{player.track?.title ?? "Shade Studios"}</strong>
+            <span className="music-widget__linear-track" aria-hidden="true">
+              <span style={{ width: player.duration > 0 ? `${Math.min(100, (player.currentTime / player.duration) * 100)}%` : "0%" }} />
+            </span>
+          </span>
+          <ChevronUp className="music-widget__expand" size={16} aria-hidden="true" />
         </button>
       </div>
     </aside>
