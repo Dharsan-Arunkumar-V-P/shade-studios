@@ -1603,3 +1603,13 @@ p, li { font-size: max(1rem, 16px); line-height: 1.7; }
 @media (max-width: 420px) {
   .hero h1.hero__statement { font-size: clamp(2.25rem, 9.2vw, 2.8rem); }
 }
+
+/* Intentional weight contrast: bold thought, lighter italic payoff */
+.hero h1.hero__statement > span {
+  font-weight: 800;
+  letter-spacing: -.065em;
+}
+.hero h1.hero__statement > em {
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
