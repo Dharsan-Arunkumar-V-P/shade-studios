@@ -4,7 +4,7 @@ export const siteConfig = {
   title: "Graphic Design × Branding × Creative Strategy",
   description:
     "The portfolio of Dharsan ‘Shade’ — graphic designer, digital artist and creative strategist working across branding, campaigns, publications and digital experiences.",
-  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://shadestudios.me",
+  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.shadestudios.app",
   resumePath: "/documents/dharsan-shade-resume.pdf",
 } as const;
 

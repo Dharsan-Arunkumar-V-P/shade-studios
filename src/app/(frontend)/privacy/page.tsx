@@ -1,0 +1,17 @@
+import { Container } from "@/components/shared/container";
+import { pageMetadata } from "@/lib/metadata";
+export const metadata = pageMetadata("Privacy Policy", "How Shade Studios handles website data, cookies, analytics and enquiries.", "/privacy");
+export default function PrivacyPage() {
+ return <main id="main-content" className="page-main"><Container>
+ <header className="page-intro"><p className="eyebrow"><span className="eyebrow-dot" /> THE IMPORTANT DETAILS / PRIVACY</p><h1>Your data.<br /><em>Your choice.</em></h1><div className="page-intro__bottom"><p>Last updated: 31 December 2026. This policy explains the information handled when you visit www.shadestudios.app.</p></div></header>
+ <section className="page-section legal-content">
+ <h2>Who operates this website?</h2><p>This website is operated by Shade Studios, the independent creative practice of Dharsan Arunkumar V P, based in India. For privacy questions or requests, use the contact options on the <a href="/contact">Contact page</a>.</p>
+ <h2>Information you provide</h2><p>If you contact the studio, information you choose to share (such as your name, email address, project details or message) is used to respond to your enquiry and manage the requested conversation. Do not submit confidential or sensitive information through general enquiry forms.</p>
+ <h2>Essential site operations</h2><p>The website uses essential technical storage for security, site functionality and the owner-only content management system. These items are not used for advertising. Authentication cookies are restricted to the administration experience.</p>
+ <h2>Analytics and optional technologies</h2><p>Google Analytics 4 may be enabled to understand aggregated website usage, such as pages visited, traffic sources and general engagement. Analytics is loaded only after you enable Analytics in cookie settings. You can change or withdraw that choice at any time using Cookie Settings in the footer. If analytics is not configured, no Google Analytics data is collected by this website.</p><p>Optional third-party media and marketing technologies are controlled separately through cookie settings. Embedded media may connect your browser to the relevant provider when enabled.</p>
+ <h2>Affiliate links and advertising</h2><p>Some pages may contain clearly identified affiliate links or advertisements. If you follow an affiliate link and make a qualifying purchase, the studio may earn a commission at no additional cost to you. Commercial relationships will be disclosed near the relevant link or recommendation.</p>
+ <h2>Service providers and retention</h2><p>The site is hosted using Vercel. Website content and administration infrastructure may use third-party database, storage and authentication providers as those services are configured. Providers process information as needed to deliver their services. Enquiry information is retained only as long as reasonably needed for the conversation, business records or applicable legal obligations.</p>
+ <h2>Your choices</h2><p>You can reject optional analytics and marketing technologies, change preferences from Cookie Settings, or contact the studio to request access, correction or deletion of information you supplied, subject to applicable legal requirements.</p>
+ <h2>Updates</h2><p>This policy may be updated as the website adds analytics, advertising, affiliate partnerships or new services. The latest version will always be published on this page.</p>
+ </section></Container></main>;
+}

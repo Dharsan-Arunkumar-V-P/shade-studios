@@ -199,7 +199,7 @@ function CookieConsentBanner() {
               <span className="cookie-consent__always-on">ALWAYS ON</span>
             </div>
             <label className="cookie-consent__preference" htmlFor="consent-analytics">
-              <span><strong>Analytics</strong><small>Allows optional audience measurement if a provider is added.</small></span>
+              <span><strong>Analytics</strong><small>Allows Google Analytics 4 audience measurement when configured. Loads only after you opt in.</small></span>
               <input
                 id="consent-analytics"
                 type="checkbox"
@@ -208,7 +208,7 @@ function CookieConsentBanner() {
               />
             </label>
             <label className="cookie-consent__preference" htmlFor="consent-marketing">
-              <span><strong>Third-party media &amp; marketing</strong><small>Allows YouTube and Instagram embeds and future marketing scripts.</small></span>
+              <span><strong>Third-party media &amp; marketing</strong><small>Allows YouTube and Instagram embeds and optional advertising or marketing technologies.</small></span>
               <input
                 id="consent-marketing"
                 type="checkbox"

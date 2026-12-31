@@ -53,3 +53,10 @@
 - Production PostgreSQL/object storage, backups, provider cost review, deployment and domain connection.
 
 Update this file whenever a meaningful project milestone changes.
+
+## Monetization foundation — 31 December 2026
+- Added consent-gated Google Analytics 4 integration. It requires NEXT_PUBLIC_GA_ID and loads only after analytics consent; client-side route page views are tracked. No Measurement ID has been configured yet, so no analytics data is collected at present.
+- Added /resources, /privacy, /affiliate-disclosure and /terms pages, footer links, and sitemap entries. Resource links are ordinary non-affiliate links until programme approvals and tracking URLs exist.
+- Updated canonical URL fallback and .env.example for www.shadestudios.app. Vercel environment variables must be checked separately.
+- Added MONETIZATION_PLAN.md with revenue channels, AdSense prerequisites, affiliate programme candidates, consent/disclosure requirements, measurement plan and cost guardrails.
+- AdSense is not activated; no publisher ID or approval exists. Affiliate tracking is not active. Do not imply revenue is already being earned.

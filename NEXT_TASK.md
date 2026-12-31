@@ -32,3 +32,8 @@ Do not deploy, activate paid services, commit or push. Production still needs a 
 ## Future, not implemented: Shade Intelligence
 - Keep AI proposals behind the owner session and server-side provider credentials. Return typed allowlisted content changes; route code changes through isolated previews and GitHub PRs, with before/after review and explicit approval. Never execute unrestricted generated code against production.
 - Indicative model-only cost: about $2.25/month for 200 proposals at 6,000 input and 1,500 output tokens each using standard `gpt-5.4-mini` pricing checked 2026-12-27. Provider billing/key, secure secret storage, audit/version history and isolated preview infrastructure are prerequisites; see `PROJECT_STATUS.md` for the cost calculation and safeguards.
+
+## Monetization follow-up
+- Configure GA4: create the web data stream for https://www.shadestudios.app, add NEXT_PUBLIC_GA_ID in Vercel Production, redeploy, and verify Realtime page views after analytics opt-in and no collection after opt-out.
+- Build original case studies, design breakdowns, tutorials and tool comparisons before applying for AdSense. Approval is not guaranteed.
+- Apply for relevant affiliate programmes; add only approved referral URLs with clear per-link disclosures. See MONETIZATION_PLAN.md for the full strategy and no-cost guardrails.

@@ -50,3 +50,6 @@
 - Confirmed the old unreleased website is reference material only.
 - Established the initial positioning, capabilities, visual palette, and S.H.A.D.E. method.
 - Set the first task: define the website sitemap.
+
+## 2026-12-31 — Monetization foundation
+- Added consent-gated GA4 integration (requires NEXT_PUBLIC_GA_ID); added Resources, Privacy, Affiliate Disclosure and Terms routes; expanded footer and sitemap; updated domain fallback and env example; documented monetization strategy and provider setup in MONETIZATION_PLAN.md. No ad network or affiliate tracking activated.

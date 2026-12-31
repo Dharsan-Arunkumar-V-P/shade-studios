@@ -33,6 +33,10 @@ export async function SiteFooter() {
                 {social.label} <ArrowUpRight aria-hidden="true" size={13} />
               </a>
             ))}
+            <Link href="/resources">Resources</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/affiliate-disclosure">Affiliate disclosure</Link>
+            <Link href="/terms">Terms</Link>
             <CookieSettingsLink />
           </nav>
         </div>

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site";
 import { getPortfolioProjects } from "@/lib/payload-data";
 
-const routes = ["", "/work", "/about", "/artist", "/venture", "/contact"];
+const routes = ["", "/work", "/about", "/artist", "/venture", "/contact", "/resources", "/privacy", "/affiliate-disclosure", "/terms"];
 
 export const dynamic = "force-dynamic";
 
