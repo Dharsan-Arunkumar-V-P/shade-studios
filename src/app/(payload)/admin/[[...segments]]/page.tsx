@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import config from "@payload-config";
 import { RootPage, generatePageMetadata } from "@payloadcms/next/views";
-// @ts-expect-error Payload generates this JavaScript import map when the app starts.
 import { importMap } from "../importMap.js";
 
 type Args = {

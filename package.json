@@ -26,8 +26,8 @@
     "@payloadcms/next": "3.91.0",
     "@payloadcms/richtext-lexical": "3.91.0",
     "@payloadcms/storage-s3": "3.91.0",
-    "@tailwindcss/postcss": "4.3.5",
     "@react-three/fiber": "9.8.2",
+    "@tailwindcss/postcss": "4.3.5",
     "cross-env": "10.1.0",
     "dotenv": "17.2.3",
     "graphql": "16.15.0",
@@ -43,13 +43,15 @@
     "three": "0.188.0"
   },
   "devDependencies": {
+    "@swc-node/register": "1.12.1",
     "@types/node": "26.6.12",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
     "@types/three": "0.188.0",
-    "@swc-node/register": "1.12.1",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.3.0",
+    "prettier": "3.10.3",
     "tsx": "4.23.16",
     "typescript": "5.9.3"
   }

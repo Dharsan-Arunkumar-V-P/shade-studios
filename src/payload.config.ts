@@ -16,7 +16,7 @@ import { WebsiteSettings } from "./globals/WebsiteSettings";
 import { AdminSessions } from "./collections/AdminSessions";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
-const publicOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://shadestudios.me";
+const publicOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.shadestudios.app";
 const localOrigins = process.env.NODE_ENV === "production" ? [] : ["http://localhost:3000"];
 const s3Requested = Boolean(
   process.env.S3_BUCKET

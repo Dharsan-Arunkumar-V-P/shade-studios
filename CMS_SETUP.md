@@ -25,13 +25,13 @@
 
 Copy `.env.example` to `.env` in the repository root. `.env` is ignored by Git. Set the values locally; do not paste secrets into source, documentation, chat, browser code or any `NEXT_PUBLIC_*` variable.
 
-- `NEXT_PUBLIC_SITE_URL` — local origin such as `http://localhost:3000`; production canonical origin is `https://shadestudios.me`.
+- `NEXT_PUBLIC_SITE_URL` — local origin such as `http://localhost:3000`; production canonical origin is `https://www.shadestudios.app`.
 - `DATABASE_URL` — PostgreSQL connection URL for a database you control.
 - `PAYLOAD_SECRET` — unique, high-entropy Payload encryption/session secret. Generate it locally, for example with `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`; paste the output directly into `.env` and keep it private.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` — OAuth 2.0 Web application credentials from a Google Cloud project. Keep the secret in `.env`; never put it in a `NEXT_PUBLIC_*` variable.
 - `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` — optional production S3/R2 settings. Leave these unset for local filesystem media storage.
 
-Use the exact variable names in `.env.example`. In the Google Cloud OAuth client, add the redirect URI `http://localhost:3000/api/auth/google/callback` for local development and `https://shadestudios.me/api/auth/google/callback` for production. Configure the OAuth consent screen and add `shadeddak69@gmail.com` as a test user while the app is in testing mode. Restart the dev server after changing environment settings.
+Use the exact variable names in `.env.example`. In the Google Cloud OAuth client, add the redirect URI `http://localhost:3000/api/auth/google/callback` for local development and `https://www.shadestudios.app/api/auth/google/callback` for production. Configure the OAuth consent screen and add `shadeddak69@gmail.com` as a test user while the app is in testing mode. Restart the dev server after changing environment settings.
 
 ## Start the local CMS
 

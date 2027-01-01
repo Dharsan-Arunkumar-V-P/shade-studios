@@ -1,6 +1,6 @@
 # Next Task
 
-Status: Task 04 code is complete (dashboard, branding, Google-only login, local OAuth config); interactive owner Google sign-in and end-to-end verification are pending.
+Status: Infrastructure handover and documentation synchronization are in progress. Task 04 code is complete (dashboard, branding, Google-only login, local OAuth config); interactive owner Google sign-in and end-to-end verification are pending.
 
 **Task 04 — Complete authenticated CMS verification.**
 
@@ -12,7 +12,7 @@ Sign in at `/admin/login` with the authorized owner Google account. The first ve
 
 **Done when:** verify authorized and unauthorized sign-in, admin dashboard access, logout/session revocation, draft → publish → public read → unpublish, résumé publication/download, media replacement, and private/public access rules.
 
-Do not deploy, activate paid services, commit or push. Production still needs a persistent database and durable media storage. Add only verified project/biography/contact details and owner-provided assets; remaining inputs are listed in `CMS_SETUP.md` and `HOMEPAGE_WIREFRAME.md`.
+Do not deploy or activate paid services until the owner approves it. Production still needs a persistent database and durable media storage. Add only verified project/biography/contact details and owner-provided assets; remaining inputs are listed in `CMS_SETUP.md`, `HOMEPAGE_WIREFRAME.md`, and `ASSET_MAPPING_REPORT.md`.
 
 ## Music-player milestone completed
 - The persistent player contains three local tracks: `TIDES OF RAAVAHR` (featured, Released), `BUTTERFLY — SIDES OF ME` (Unreleased Demo, marked `EXCLUSIVE DEMO`), and `Warmup For Revenge [Ft.Aryanprod] AlefEP x Intruder Fusion` (Released).
