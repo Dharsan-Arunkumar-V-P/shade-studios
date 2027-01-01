@@ -284,6 +284,8 @@ export interface Media {
    * Public access requires both this switch and the Published status.
    */
   isPublic?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -433,6 +435,8 @@ export interface Document {
    * Only published documents with this explicitly enabled are downloadable without owner authentication.
    */
   publicDownload?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -718,6 +722,8 @@ export interface DocumentsSelect<T extends boolean = true> {
   revisionDate?: T;
   currentVersion?: T;
   publicDownload?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -744,6 +750,8 @@ export interface MediaSelect<T extends boolean = true> {
   assetKey?: T;
   uploadedDate?: T;
   isPublic?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

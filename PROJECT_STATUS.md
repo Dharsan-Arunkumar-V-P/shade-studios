@@ -45,6 +45,7 @@
 
 ## In progress
 - Owner Google OAuth configured in `.env`; awaiting interactive sign-in and end-to-end verification (dashboard access, logout, content publishing, asset replacement, unauthorized-account rejection).
+- 2027-01-01 infrastructure handover: `pnpm typecheck`, `pnpm lint`, and `pnpm build` pass; the obsolete Payload import-map suppressions were removed and the shared public logo reference was corrected to `public/brand/ss_logo_transparent.png`.
 
 ## Not started
 - Live database-backed tests for Google owner login, session revocation, collection access, draft/publish/unpublish, file access and cache invalidation (still **not started**).
