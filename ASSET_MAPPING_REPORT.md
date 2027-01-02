@@ -24,12 +24,12 @@ No assets were moved, renamed, copied, deleted, or replaced. No application code
 
 | Asset | Actual size | Current or intended usage | Source reference |
 |---|---:|---|---|
-| `public/brand/shade-studios-logo.png` | 2172 x 724 | Full lockup candidate for public header, footer, loader, and social/brand surfaces | No working source reference; retained as a PNG original |
-| `public/brand/shade-studios-mark.webp` | 274 x 308 | Compact crest/mark variant; currently unused by source | No source reference |
-| `public/brand/ss_logo.png` | 1254 x 1254 | Square black-background Shade Studios logo retained for full-bleed black applications | No public source reference found |
-| `public/brand/ss_logo_transparent.png` | 2172 x 724 | Transparent full lockup; intended as the shared display logo for the sidebar, header, footer, loader, and admin surfaces | No public source reference found; project documentation says this is the intended display variant |
+| `public/assets/brand/logo.png` | 2172 x 724 | Full lockup candidate for public header, footer, loader, and social/brand surfaces | No working source reference; retained as a PNG original |
+| `public/assets/brand/logo-mark.webp` | 274 x 308 | Compact crest/mark variant; currently unused by source | No source reference |
+| `public/assets/brand/logo-square.png` | 1254 x 1254 | Square black-background Shade Studios logo retained for full-bleed black applications | No public source reference found |
+| `public/assets/brand/logo.png` | 2172 x 724 | Transparent full lockup; intended as the shared display logo for the sidebar, header, footer, loader, and admin surfaces | No public source reference found; project documentation says this is the intended display variant |
 
-The source component `src/components/shared/brand-logo.tsx` references `/brand/shade-studios-logo.webp`, but that file does not exist. The closest current alternative is `public/brand/shade-studios-logo.png`; `ss_logo_transparent.png` is the documented transparent display variant. This is a broken/outdated image reference.
+The source component `src/components/shared/brand-logo.tsx` references `/brand/shade-studios-logo.webp`, but that file does not exist. The closest current alternative is `public/assets/brand/logo.png`; `ss_logo_transparent.png` is the documented transparent display variant. This is a broken/outdated image reference.
 
 ### Application icon
 
@@ -41,43 +41,43 @@ The source component `src/components/shared/brand-logo.tsx` references `/brand/s
 
 | Asset | Dimensions | Current usage |
 |---|---:|---|
-| `public/portfolio/senate/early-bird.webp` | 1080 x 1920 | SENATE 2026 cover and gallery image |
-| `public/portfolio/senate/logo.webp` | 647 x 919 | SENATE 2026 identity/gallery image |
-| `public/portfolio/senate/committee.webp` | 1600 x 2264 | SENATE 2026 committee poster/gallery image |
-| `public/portfolio/xpressions/sweet-heals.webp` | 1080 x 1350 | Xpressions Café cover and gallery image |
-| `public/portfolio/xpressions/march-set.webp` | 1080 x 1350 | Xpressions Café gallery image |
-| `public/portfolio/horizon/poster.webp` | 1080 x 1920 | Horizon cover and gallery image |
-| `public/portfolio/horizon/logo.webp` | 1600 x 533 | Horizon identity/gallery image |
-| `public/portfolio/rotaract/relationship-status.webp` | 1080 x 1350 | District 3233 campaigns cover and gallery image |
-| `public/portfolio/mitbots/services.webp` | 1080 x 1350 | Mitbots cover and gallery image |
-| `public/portfolio/fifth-angle/logo.webp` | 1600 x 534 | Fifth Angle Realtors cover and gallery image |
-| `public/portfolio/shade-studios/crescent.webp` | 1254 x 1254 | Shade Studios identity cover and gallery image |
-| `public/portfolio/shade-studios/wordmark.webp` | 500 x 500 | Shade Studios wordmark/gallery image |
-| `public/portfolio/helix/interface.webp` | 1600 x 741 | Helix cover and primary high-fidelity interface image |
-| `public/portfolio/helix/logo.webp` | 1254 x 1254 | Helix identity/gallery image |
-| `public/portfolio/helix/foundation.webp` | 922 x 580 | Earlier Helix interface/gallery image |
-| `public/portfolio/whatsapp/roles.webp` | 207 x 468 | WhatsApp Professionals cover and gallery image |
-| `public/portfolio/whatsapp/home.webp` | 207 x 462 | WhatsApp Professionals gallery image |
-| `public/portfolio/memory-well/mark.webp` | 1024 x 1024 | The Memory Well cover and gallery image |
+| `public/assets/projects/senate/early-bird.webp` | 1080 x 1920 | SENATE 2026 cover and gallery image |
+| `public/assets/projects/senate/logo.webp` | 647 x 919 | SENATE 2026 identity/gallery image |
+| `public/assets/projects/senate/committee.webp` | 1600 x 2264 | SENATE 2026 committee poster/gallery image |
+| `public/assets/projects/xpressions/sweet-heals.webp` | 1080 x 1350 | Xpressions Café cover and gallery image |
+| `public/assets/projects/xpressions/march-set.webp` | 1080 x 1350 | Xpressions Café gallery image |
+| `public/assets/projects/horizon/poster.webp` | 1080 x 1920 | Horizon cover and gallery image |
+| `public/assets/projects/horizon/logo.webp` | 1600 x 533 | Horizon identity/gallery image |
+| `public/assets/projects/rotaract/relationship-status.webp` | 1080 x 1350 | District 3233 campaigns cover and gallery image |
+| `public/assets/projects/mitbots/services.webp` | 1080 x 1350 | Mitbots cover and gallery image |
+| `public/assets/projects/fifth-angle/logo.webp` | 1600 x 534 | Fifth Angle Realtors cover and gallery image |
+| `public/assets/projects/shade-studios/crescent.webp` | 1254 x 1254 | Shade Studios identity cover and gallery image |
+| `public/assets/projects/shade-studios/wordmark.webp` | 500 x 500 | Shade Studios wordmark/gallery image |
+| `public/assets/projects/helix/interface.webp` | 1600 x 741 | Helix cover and primary high-fidelity interface image |
+| `public/assets/projects/helix/logo.webp` | 1254 x 1254 | Helix identity/gallery image |
+| `public/assets/projects/helix/foundation.webp` | 922 x 580 | Earlier Helix interface/gallery image |
+| `public/assets/projects/whatsapp/roles.webp` | 207 x 468 | WhatsApp Professionals cover and gallery image |
+| `public/assets/projects/whatsapp/home.webp` | 207 x 462 | WhatsApp Professionals gallery image |
+| `public/assets/projects/memory-well/mark.webp` | 1024 x 1024 | The Memory Well cover and gallery image |
 
 ### Music assets
 
 | Asset | Dimensions | Current usage |
 |---|---:|---|
-| `public/music/tides-of-raavahr.mp3` | Audio | TIDES OF RAAVAHR in `src/data/music.ts`; Released; featured |
-| `public/music/butterfly-sides-of-me.mp3` | Audio | BUTTERFLY — SIDES OF ME in `src/data/music.ts`; Unreleased Demo |
-| `public/music/warmup-for-revenge.mp3` | Audio | Warmup For Revenge [Ft.Aryanprod] AlefEP x Intruder Fusion; Released |
-| `public/music/artwork/tides-of-raavahr.png` | 1335 x 692 | Cover artwork for TIDES OF RAAVAHR |
-| `public/music/artwork/butterfly-sides-of-me-profile.png` | 1254 x 1254 | Cover artwork for BUTTERFLY — SIDES OF ME |
-| `public/music/artwork/warmup-for-revenge.png` | 476 x 462 | Cover artwork for Warmup For Revenge |
+| `public/assets/music/audio/tides-of-raavahr.mp3` | Audio | TIDES OF RAAVAHR in `src/data/music.ts`; Released; featured |
+| `public/assets/music/audio/butterfly-sides-of-me.mp3` | Audio | BUTTERFLY — SIDES OF ME in `src/data/music.ts`; Unreleased Demo |
+| `public/assets/music/audio/warmup-for-revenge.mp3` | Audio | Warmup For Revenge [Ft.Aryanprod] AlefEP x Intruder Fusion; Released |
+| `public/assets/music/covers/tides-of-raavahr.png` | 1335 x 692 | Cover artwork for TIDES OF RAAVAHR |
+| `public/assets/music/covers/butterfly-sides-of-me-profile.png` | 1254 x 1254 | Cover artwork for BUTTERFLY — SIDES OF ME |
+| `public/assets/music/covers/warmup-for-revenge.png` | 476 x 462 | Cover artwork for Warmup For Revenge |
 
 ### Document assets
 
 | Asset | Current usage |
 |---|---|
-| `public/documents/dharsan-shade-resume.pdf` | Canonical résumé target in `src/data/site.ts`; download becomes active only while this file is present |
-| `public/documents/README.md` | Repository guidance only; not a website asset |
-| `public/music/README.md` | Repository guidance only; not a website asset |
+| `public/assets/documents/dharsan-shade-resume.pdf` | Canonical résumé target in `src/data/site.ts`; download becomes active only while this file is present |
+| `public/assets/documents/README.md` | Repository guidance only; not a website asset |
+| `public/assets/music/audio/README.md` | Repository guidance only; not a website asset |
 
 The existing résumé PDF is present, but its match to the external approved résumé source has not been verified. The About page may obtain an approved résumé through CMS `Documents`; the local canonical PDF remains the fallback.
 
@@ -89,12 +89,12 @@ The desktop inventory contains 21 asset rows. The highest-value additions are:
 |---|---:|---|---|
 | `C:\Users\shade\Desktop\43f83d75e99a94b5bd320b3335e1ed00.jpg` | 119.9 KB / 1177 x 1582 | `public/portrait/dharsan-shade.webp` | Portrait-oriented 1177 x 1582 material is structurally suitable for a homepage/About portrait. It should not be used until identity and approval are verified, especially because its filename provides no semantic context. |
 | `C:\Users\shade\Desktop\[INSTA] EAST COAST WAVES - NOVEMBER EDITION (4).png` | 72.6 KB / 233 x 270 | Future East Coast Waves project/case-study asset, or an editorial-detail crop | The name maps directly to a missing East Coast Waves candidate. It may improve the Artist or Venture editorial context, but 233 x 270 is too small for a full-width card and is not suitable as a primary high-resolution image. |
-| `C:\Users\shade\Desktop\Butterfly - Sides of Me.png` | 1800.3 KB / 1254 x 1254 | Existing source for `public/music/artwork/butterfly-sides-of-me-profile.png` | This is a direct square music-art source and matches the currently curated profile artwork. It is appropriate for an Artist page release cover or future CMS upload. |
+| `C:\Users\shade\Desktop\Butterfly - Sides of Me.png` | 1800.3 KB / 1254 x 1254 | Existing source for `public/assets/music/covers/butterfly-sides-of-me-profile.png` | This is a direct square music-art source and matches the currently curated profile artwork. It is appropriate for an Artist page release cover or future CMS upload. |
 | `C:\Users\shade\Desktop\Agami.mp4` | 490.9 KB | Artist video/thumbnail candidate in CMS `Videos` or `public/video/` | It provides original moving-image material for the Artist page, but the MP4 and a poster frame must be reviewed before publication. |
 | `C:\Users\shade\Desktop\Murro.mp4` | 1869 KB | Artist video/thumbnail candidate in CMS `Videos` or `public/video/` | It adds a verified personal or portfolio moving-image candidate rather than relying only on YouTube embeds. It should be mapped only after content approval. |
-| `C:\Users\shade\Desktop\Sunglasses Pet Squad Emblem.png` | 1746.5 KB / 1254 x 1254 | `public/portfolio/sunglasses-pet-squad/emblem.webp` | Square artwork can become a distinct digital-art or illustration project. It improves the Artist gallery without inventing a project name beyond the supplied file title. |
+| `C:\Users\shade\Desktop\Sunglasses Pet Squad Emblem.png` | 1746.5 KB / 1254 x 1254 | `public/assets/projects/sunglasses-pet-squad/emblem.webp` | Square artwork can become a distinct digital-art or illustration project. It improves the Artist gallery without inventing a project name beyond the supplied file title. |
 | `C:\Users\shade\Desktop\PORTFOLIO-DAK.pdf` | 6383.4 KB | Optional evidence reference or protected document source | The portfolio PDF is useful as a résumé/portfolio source for proofreading, but should not be exposed as a competing website download unless approved. |
-| `C:\Users\shade\Desktop\DAK_RESUME_CORE.pdf` | 79.6 KB | Candidate source for `public/documents/dharsan-shade-resume.pdf` | It is clearly resume-oriented and could improve or replace the local résumé after comparing content and approval. |
+| `C:\Users\shade\Desktop\DAK_RESUME_CORE.pdf` | 79.6 KB | Candidate source for `public/assets/documents/dharsan-shade-resume.pdf` | It is clearly resume-oriented and could improve or replace the local résumé after comparing content and approval. |
 | `C:\Users\shade\Desktop\DAK_RESUME_DESIGN.pdf` | 86.1 KB | Candidate design-oriented resume for a separate document variant | Appropriate if the website later supports role-specific résumés, such as design versus core roles. It should not be published as the default without an explicit label. |
 | `C:\Users\shade\Desktop\Dharsan - Resume.pdf` | 84.5 KB | Candidate source for canonical résumé | Same purpose as the core resume, but a content comparison is required before selecting the canonical version. |
 | `C:\Users\shade\Desktop\resume.pdf` | 67.3 KB | Candidate source for canonical résumé | It is smaller and unnamed; use only after confirming it is complete and approved. |
@@ -125,9 +125,9 @@ The remaining desktop items are lower priority or context-only:
 | `C:\Users\shade\Desktop\DAK_RESUME_CORE.pdf` | `C:\Users\shade\Desktop\Shade Studios Core\public\documents\dharsan-shade-resume.pdf` only after content comparison |
 | `C:\Users\shade\Desktop\Dharsan - Resume.pdf` | `C:\Users\shade\Desktop\Shade Studios Core\public\documents\dharsan-shade-resume.pdf` only after content comparison |
 | `C:\Users\shade\Desktop\resume.pdf` | `C:\Users\shade\Desktop\Shade Studios Core\public\documents\dharsan-shade-resume.pdf` only after content comparison |
-| `C:\Users\shade\Desktop\EVES_CARE_Brand_Identity_v4.pdf` | Source/evidence only; export approved PNG/WebP assets into `public/portfolio/eves-care/` |
+| `C:\Users\shade\Desktop\EVES_CARE_Brand_Identity_v4.pdf` | Source/evidence only; export approved PNG/WebP assets into `public/assets/projects/eves-care/` |
 | `C:\Users\shade\Desktop\PORTFOLIO-DAK.pdf` | Source/evidence only; not a direct public asset without a curated export |
-| `C:\Users\shade\Desktop\the distractional dismember.kra` | Source/evidence only; export an approved web JPG/WebP into `public/portfolio/the-distractional-dismember/` |
+| `C:\Users\shade\Desktop\the distractional dismember.kra` | Source/evidence only; export an approved web JPG/WebP into `public/assets/projects/the-distractional-dismember/` |
 
 ## 4. Broken or outdated image references
 
@@ -135,9 +135,9 @@ The remaining desktop items are lower priority or context-only:
 
 - **Previously broken:** `src/components/shared/brand-logo.tsx` used `/brand/shade-studios-logo.webp`.
 - **Corrected reference:** `/brand/ss_logo_transparent.png`.
-- **Resolved file:** `public/brand/ss_logo_transparent.png` — 2172 x 724 transparent full lockup.
-- **Alternative full lockup:** `public/brand/shade-studios-logo.png` — 2172 x 724 PNG.
-- **Compact mark:** `public/brand/shade-studios-mark.webp` — 274 x 308, not a replacement for a full lockup.
+- **Resolved file:** `public/assets/brand/logo.png` — 2172 x 724 transparent full lockup.
+- **Alternative full lockup:** `public/assets/brand/logo.png` — 2172 x 724 PNG.
+- **Compact mark:** `public/assets/brand/logo-mark.webp` — 274 x 308, not a replacement for a full lockup.
 
 The transparent variant is the public/header/footer lockup because it avoids a rectangular background and preserves the documented 2172 x 724 aspect ratio.
 
@@ -160,31 +160,31 @@ The transparent variant is the public/header/footer lockup because it avoids a r
 
 | Variant | Dimensions | Intended usage | Not recommended for |
 |---|---:|---|---|
-| `public/brand/ss_logo_transparent.png` | 2172 x 724 | Public header/footer, cinematic loader, navigation shell, admin lockups | Square social/avatar crops |
-| `public/brand/shade-studios-logo.png` | 2172 x 724 | Lossless full lockup fallback or local brand export | Compact navigation icon |
-| `public/brand/shade-studios-mark.webp` | 274 x 308 | Compact mark, loading mark, favicon-adjacent or avatar candidate | Text-bearing wordmark applications |
-| `public/brand/ss_logo.png` | 1254 x 1254 | Full-bleed black-background brand presentation | Transparent header surfaces |
-| `public/portfolio/shade-studios/crescent.webp` | 1254 x 1254 | Square Shade Studios identity lockup and project cover | A wide site header without a separate crop |
-| `public/portfolio/shade-studios/wordmark.webp` | 500 x 500 | Square stencil wordmark avatar or compact project identity | Wide lockup/header use |
-| `public/portfolio/fifth-angle/logo.webp` | 1600 x 534 | 3:1 client identity banner or project detail | A square card cover that may crop the wordmark |
-| `public/portfolio/horizon/logo.webp` | 1600 x 533 | 3:1 summit wordmark banner or detail | Square cover crops |
-| `public/portfolio/senate/logo.webp` | 647 x 919 | Portrait identity poster or gallery detail | Wide cover art if the crest must remain complete |
-| `public/portfolio/helix/logo.webp` | 1254 x 1254 | Product mark, avatar, or square identity tile | Small print where the monogram detail may disappear |
+| `public/assets/brand/logo.png` | 2172 x 724 | Public header/footer, cinematic loader, navigation shell, admin lockups | Square social/avatar crops |
+| `public/assets/brand/logo.png` | 2172 x 724 | Lossless full lockup fallback or local brand export | Compact navigation icon |
+| `public/assets/brand/logo-mark.webp` | 274 x 308 | Compact mark, loading mark, favicon-adjacent or avatar candidate | Text-bearing wordmark applications |
+| `public/assets/brand/logo-square.png` | 1254 x 1254 | Full-bleed black-background brand presentation | Transparent header surfaces |
+| `public/assets/projects/shade-studios/crescent.webp` | 1254 x 1254 | Square Shade Studios identity lockup and project cover | A wide site header without a separate crop |
+| `public/assets/projects/shade-studios/wordmark.webp` | 500 x 500 | Square stencil wordmark avatar or compact project identity | Wide lockup/header use |
+| `public/assets/projects/fifth-angle/logo.webp` | 1600 x 534 | 3:1 client identity banner or project detail | A square card cover that may crop the wordmark |
+| `public/assets/projects/horizon/logo.webp` | 1600 x 533 | 3:1 summit wordmark banner or detail | Square cover crops |
+| `public/assets/projects/senate/logo.webp` | 647 x 919 | Portrait identity poster or gallery detail | Wide cover art if the crest must remain complete |
+| `public/assets/projects/helix/logo.webp` | 1254 x 1254 | Product mark, avatar, or square identity tile | Small print where the monogram detail may disappear |
 
 ## 6. Portfolio artwork candidates mapped to projects
 
 | Existing public asset or external candidate | Mapped project |
 |---|---|
-| `public/portfolio/senate/*` | SENATE 2026 |
-| `public/portfolio/xpressions/*` | Xpressions Café |
-| `public/portfolio/horizon/*` | Horizon |
-| `public/portfolio/rotaract/relationship-status.webp` | District 3233 campaigns |
-| `public/portfolio/mitbots/services.webp` | Mitbots |
-| `public/portfolio/fifth-angle/logo.webp` | Fifth Angle Realtors |
-| `public/portfolio/shade-studios/*` | Shade Studios identity |
-| `public/portfolio/helix/*` | Helix |
-| `public/portfolio/whatsapp/*` | WhatsApp Professionals |
-| `public/portfolio/memory-well/mark.webp` | The Memory Well |
+| `public/assets/projects/senate/*` | SENATE 2026 |
+| `public/assets/projects/xpressions/*` | Xpressions Café |
+| `public/assets/projects/horizon/*` | Horizon |
+| `public/assets/projects/rotaract/relationship-status.webp` | District 3233 campaigns |
+| `public/assets/projects/mitbots/services.webp` | Mitbots |
+| `public/assets/projects/fifth-angle/logo.webp` | Fifth Angle Realtors |
+| `public/assets/projects/shade-studios/*` | Shade Studios identity |
+| `public/assets/projects/helix/*` | Helix |
+| `public/assets/projects/whatsapp/*` | WhatsApp Professionals |
+| `public/assets/projects/memory-well/mark.webp` | The Memory Well |
 | `C:\Users\shade\Desktop\[INSTA] EAST COAST WAVES - NOVEMBER EDITION (4).png` | East Coast Waves — missing project candidate |
 | `C:\Users\shade\Desktop\EVES_CARE_Brand_Identity_v4.pdf` | Eve's Care — missing project candidate; export selected assets |
 | `C:\Users\shade\Desktop\THIRAI - Agenda.pdf` and `C:\Users\shade\Desktop\Thirai - Board Officials Learning Seminar _ RAC ECC.pdf` | THIRAI — missing project/artwork candidate |
@@ -198,9 +198,9 @@ Missing project visuals already identified by source data: `SEARIC MDIO`, `Lulu 
 
 | Track | Audio | Artwork | Status |
 |---|---|---|---|
-| TIDES OF RAAVAHR | `public/music/tides-of-raavahr.mp3` | `public/music/artwork/tides-of-raavahr.png` | Released / featured |
-| BUTTERFLY — SIDES OF ME | `public/music/butterfly-sides-of-me.mp3` | `public/music/artwork/butterfly-sides-of-me-profile.png` | Unreleased Demo |
-| Warmup For Revenge [Ft.Aryanprod] AlefEP x Intruder Fusion | `public/music/warmup-for-revenge.mp3` | `public/music/artwork/warmup-for-revenge.png` | Released |
+| TIDES OF RAAVAHR | `public/assets/music/audio/tides-of-raavahr.mp3` | `public/assets/music/covers/tides-of-raavahr.png` | Released / featured |
+| BUTTERFLY — SIDES OF ME | `public/assets/music/audio/butterfly-sides-of-me.mp3` | `public/assets/music/covers/butterfly-sides-of-me-profile.png` | Unreleased Demo |
+| Warmup For Revenge [Ft.Aryanprod] AlefEP x Intruder Fusion | `public/assets/music/audio/warmup-for-revenge.mp3` | `public/assets/music/covers/warmup-for-revenge.png` | Released |
 
 The persistent player reads these exact values from `src/data/music.ts`. The Butterfly desktop source is `C:\Users\shade\Desktop\Butterfly - Sides of Me.png`; it matches the current 1254 x 1254 public artwork. No additional desktop music files were supplied in the inventory.
 
@@ -210,7 +210,7 @@ The `476 x 462` Warmup artwork is visually close to square and is suitable for a
 
 | Document | Current destination | Verification status |
 |---|---|---|
-| `public/documents/dharsan-shade-resume.pdf` | Canonical local résumé | Present, but source match is not verified |
+| `public/assets/documents/dharsan-shade-resume.pdf` | Canonical local résumé | Present, but source match is not verified |
 | `C:\Users\shade\Desktop\DAK_RESUME_CORE.pdf` | Possible approved canonical source | Compare content and layout before replacement |
 | `C:\Users\shade\Desktop\DAK_RESUME_DESIGN.pdf` | Possible design-role variant | Appropriate only if a separate variant is intentionally offered |
 | `C:\Users\shade\Desktop\Dharsan - Resume.pdf` | Possible canonical source | Compare content and layout |
@@ -225,27 +225,27 @@ The About résumé CTA is correct in structure: a CMS document wins, otherwise t
 
 | Asset | Risk | Why |
 |---|---|---|
-| `public/portfolio/senate/early-bird.webp` 1080 x 1920 | High crop risk on project cards | A 9:16 poster is placed in a 1.35:1 or 2.1:1 card by `object-fit: cover`; it may lose most of the event copy and acknowledgement footer. |
-| `public/portfolio/senate/committee.webp` 1600 x 2264 | High crop risk | A tall committee poster is forced into wide media containers, so card crops can hide committee names and hierarchy. |
-| `public/portfolio/senate/logo.webp` 647 x 919 | Moderate crop risk | Portrait logo is not a wide card cover; it is better used as a contained gallery/detail image. |
-| `public/portfolio/horizon/poster.webp` 1080 x 1920 | High crop risk | The summit date and club/presented-by lines can be lost in a wide cover crop. |
-| `public/portfolio/horizon/logo.webp` 1600 x 533 | High crop risk | 3:1 wordmark cannot work in a square or tall crop if `object-fit: cover` is applied. |
-| `public/portfolio/fifth-angle/logo.webp` 1600 x 534 | High crop risk | 3:1 identity must be contained or given a padded wide media region; square cover treatment can clip the brand name. |
-| `public/portfolio/helix/interface.webp` 1600 x 741 | Low risk | At roughly 2.16:1, it is a strong match for wide featured cards and 1.35:1 cards need moderate top/bottom cropping. |
-| `public/portfolio/helix/foundation.webp` 922 x 580 | Low/moderate risk | At 1.59:1, it is close to 1.35:1 project cards and only needs moderate cropping. |
-| `public/portfolio/whatsapp/roles.webp` 207 x 468 | Severe enlargement/crop risk | It is extremely narrow and low-resolution for a desktop card. At 207 px wide, it will look soft when enlarged and its height can dominate a 1.35:1 cover. |
-| `public/portfolio/whatsapp/home.webp` 207 x 462 | Severe enlargement/crop risk | Same issue as the roles frame: high crop and pixelation risk if enlarged. |
-| `public/portfolio/xpressions/*` 1080 x 1350 | Moderate crop risk | 4:5 cards in 1.35:1 or 2.1:1 cards will crop the café address or offer footer unless the card crops are adjusted or the asset is padded. |
-| `public/portfolio/mitbots/services.webp` 1080 x 1350 | Moderate crop risk | The contact/footer and headline may be cropped in a wide card. |
-| `public/portfolio/rotaract/relationship-status.webp` 1080 x 1350 | Moderate crop risk | 4:5 artwork can lose lower/side copy in wide cards. |
-| `public/portfolio/memory-well/mark.webp` 1024 x 1024 | Low risk | Square art matches square identity and can be contained in wide cards with deliberate padded presentation. |
-| `public/portfolio/shade-studios/crescent.webp` 1254 x 1254 | Low risk | Square lockup is robust for square and contained cards. |
-| `public/portfolio/shade-studios/wordmark.webp` 500 x 500 | Low risk | Square but fairly low resolution for a hero; suitable for gallery/detail and compact identity use. |
-| `public/music/artwork/tides-of-raavahr.png` 1335 x 692 | High crop risk | Wide artwork will be heavily cropped inside a 88 x 88 or 1:1 release card. It needs a centered square crop or a square replacement. |
-| `public/music/artwork/butterfly-sides-of-me-profile.png` 1254 x 1254 | Low risk | Square profile artwork matches the player and release dimensions. |
-| `public/music/artwork/warmup-for-revenge.png` 476 x 462 | Low/moderate risk | Nearly square and suitable for 88 x 88; at larger sizes, 476 px may look softer. |
-| `public/brand/ss_logo_transparent.png` 2172 x 724 | Low risk if ratio preserved | 3:1 wide lockup should use an intrinsic 2172 x 724 or 1785 x 308 display ratio, not a square crop. |
-| `public/brand/shade-studios-logo.png` 2172 x 724 | Low risk if ratio preserved | Same as the transparent lockup. |
+| `public/assets/projects/senate/early-bird.webp` 1080 x 1920 | High crop risk on project cards | A 9:16 poster is placed in a 1.35:1 or 2.1:1 card by `object-fit: cover`; it may lose most of the event copy and acknowledgement footer. |
+| `public/assets/projects/senate/committee.webp` 1600 x 2264 | High crop risk | A tall committee poster is forced into wide media containers, so card crops can hide committee names and hierarchy. |
+| `public/assets/projects/senate/logo.webp` 647 x 919 | Moderate crop risk | Portrait logo is not a wide card cover; it is better used as a contained gallery/detail image. |
+| `public/assets/projects/horizon/poster.webp` 1080 x 1920 | High crop risk | The summit date and club/presented-by lines can be lost in a wide cover crop. |
+| `public/assets/projects/horizon/logo.webp` 1600 x 533 | High crop risk | 3:1 wordmark cannot work in a square or tall crop if `object-fit: cover` is applied. |
+| `public/assets/projects/fifth-angle/logo.webp` 1600 x 534 | High crop risk | 3:1 identity must be contained or given a padded wide media region; square cover treatment can clip the brand name. |
+| `public/assets/projects/helix/interface.webp` 1600 x 741 | Low risk | At roughly 2.16:1, it is a strong match for wide featured cards and 1.35:1 cards need moderate top/bottom cropping. |
+| `public/assets/projects/helix/foundation.webp` 922 x 580 | Low/moderate risk | At 1.59:1, it is close to 1.35:1 project cards and only needs moderate cropping. |
+| `public/assets/projects/whatsapp/roles.webp` 207 x 468 | Severe enlargement/crop risk | It is extremely narrow and low-resolution for a desktop card. At 207 px wide, it will look soft when enlarged and its height can dominate a 1.35:1 cover. |
+| `public/assets/projects/whatsapp/home.webp` 207 x 462 | Severe enlargement/crop risk | Same issue as the roles frame: high crop and pixelation risk if enlarged. |
+| `public/assets/projects/xpressions/*` 1080 x 1350 | Moderate crop risk | 4:5 cards in 1.35:1 or 2.1:1 cards will crop the café address or offer footer unless the card crops are adjusted or the asset is padded. |
+| `public/assets/projects/mitbots/services.webp` 1080 x 1350 | Moderate crop risk | The contact/footer and headline may be cropped in a wide card. |
+| `public/assets/projects/rotaract/relationship-status.webp` 1080 x 1350 | Moderate crop risk | 4:5 artwork can lose lower/side copy in wide cards. |
+| `public/assets/projects/memory-well/mark.webp` 1024 x 1024 | Low risk | Square art matches square identity and can be contained in wide cards with deliberate padded presentation. |
+| `public/assets/projects/shade-studios/crescent.webp` 1254 x 1254 | Low risk | Square lockup is robust for square and contained cards. |
+| `public/assets/projects/shade-studios/wordmark.webp` 500 x 500 | Low risk | Square but fairly low resolution for a hero; suitable for gallery/detail and compact identity use. |
+| `public/assets/music/covers/tides-of-raavahr.png` 1335 x 692 | High crop risk | Wide artwork will be heavily cropped inside a 88 x 88 or 1:1 release card. It needs a centered square crop or a square replacement. |
+| `public/assets/music/covers/butterfly-sides-of-me-profile.png` 1254 x 1254 | Low risk | Square profile artwork matches the player and release dimensions. |
+| `public/assets/music/covers/warmup-for-revenge.png` 476 x 462 | Low/moderate risk | Nearly square and suitable for 88 x 88; at larger sizes, 476 px may look softer. |
+| `public/assets/brand/logo.png` 2172 x 724 | Low risk if ratio preserved | 3:1 wide lockup should use an intrinsic 2172 x 724 or 1785 x 308 display ratio, not a square crop. |
+| `public/assets/brand/logo.png` 2172 x 724 | Low risk if ratio preserved | Same as the transparent lockup. |
 | `C:\Users\shade\Desktop\[INSTA] EAST COAST WAVES - NOVEMBER EDITION (4).png` 233 x 270 | Severe enlargement risk | Its current dimensions are suitable only for a small thumbnail or source crop; do not stretch it into a project hero. |
 
 The current CSS uses `object-fit: cover` for project cards, Artist art, release covers, and CMS portraits. No stretching with `object-fit: fill` was found. The main risk is destructive cropping and low-resolution enlargement, not accidental stretching.
@@ -305,13 +305,13 @@ The current CSS uses `object-fit: cover` for project cards, Artist art, release 
 **P0 — establish a real visual collection**
 
 1. Review, select and export The Memory Well's best original artwork for CMS publication.
-2. Use `public/portfolio/memory-well/mark.webp` only as the identity/avatar mark, not as the entire Artist gallery.
+2. Use `public/assets/projects/memory-well/mark.webp` only as the identity/avatar mark, not as the entire Artist gallery.
 3. Export individual pieces from the Instagram archive or approved source files before populating CMS artwork.
 
 **P1 — improve music presentation**
 
 4. Keep Butterfly's square artwork in the release card and player.
-5. Create a deliberate square 1:1 crop for Tides from `public/music/artwork/tides-of-raavahr.png` rather than letting the 88 px release card crop the wide image.
+5. Create a deliberate square 1:1 crop for Tides from `public/assets/music/covers/tides-of-raavahr.png` rather than letting the 88 px release card crop the wide image.
 6. Re-export Warmup artwork at a higher resolution if it will appear larger than 88 px.
 7. Extract poster frames from Agami and Murro and use them as verified video thumbnails when the source rights/content are approved.
 

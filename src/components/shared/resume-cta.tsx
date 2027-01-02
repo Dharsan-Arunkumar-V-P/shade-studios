@@ -22,7 +22,7 @@ export function ResumeCTA({ className = "", document }: { className?: string; do
       <button className="button-link button-link--outline" type="button" disabled aria-describedby="resume-availability-note">
         Download résumé <Download aria-hidden="true" size={15} />
       </button>
-      <small id="resume-availability-note">Add the approved PDF at <code>public/documents/dharsan-shade-resume.pdf</code> to enable download.</small>
+      <small id="resume-availability-note">Add the approved PDF at <code>public/assets/documents/dharsan-shade-resume.pdf</code> to enable download.</small>
     </span>
   );
 }

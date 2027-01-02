@@ -58,7 +58,7 @@ export const projects: Project[] = [
     category: "Rotaract Creative Work",
     description: "Event identity, campaign posters and committee communications for the District Rotaract Learning Assembly.",
     year: "2026",
-    coverImage: "/portfolio/senate/early-bird.webp",
+    coverImage: "/assets/projects/senate/early-bird.webp",
     coverAlt: "SENATE early-bird poster thanking the Rotaract Club of Chennai Towers, dated 30 August 2026.",
     href: "/work/senate-2026",
     disciplines: ["Event branding", "Poster design", "Identity"],
@@ -76,9 +76,9 @@ export const projects: Project[] = [
     tools: ["Adobe Photoshop", "Adobe Illustrator"],
     deliverables: ["SENATE assembly mark", "Early-bird registration poster", "Committee list poster", "Logo animation exports in the source folder"],
     gallery: [
-      { src: "/portfolio/senate/early-bird.webp", alt: "SENATE early-bird poster for 30 August 2026, acknowledging the Rotaract Club of Chennai Towers.", width: 1080, height: 1920 },
-      { src: "/portfolio/senate/logo.webp", alt: "SENATE logo: a document-shaped crest with columns, the words Vision to Impact, and District Rotaract Learning Assembly.", width: 647, height: 919 },
-      { src: "/portfolio/senate/committee.webp", alt: "SENATE committee list poster for the District Rotaract Council 26–27.", width: 1600, height: 2264 },
+      { src: "/assets/projects/senate/early-bird.webp", alt: "SENATE early-bird poster for 30 August 2026, acknowledging the Rotaract Club of Chennai Towers.", width: 1080, height: 1920 },
+      { src: "/assets/projects/senate/logo.webp", alt: "SENATE logo: a document-shaped crest with columns, the words Vision to Impact, and District Rotaract Learning Assembly.", width: 647, height: 919 },
+      { src: "/assets/projects/senate/committee.webp", alt: "SENATE committee list poster for the District Rotaract Council 26–27.", width: 1600, height: 2264 },
     ],
   },
   {
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     title: "Xpressions Café",
     category: "Graphic Design",
     description: "Promotional posters for a Nagercoil café, from quiet dessert photography to comic-style offer art.",
-    coverImage: "/portfolio/xpressions/sweet-heals.webp",
+    coverImage: "/assets/projects/xpressions/sweet-heals.webp",
     coverAlt: "Xpressions Café poster with a chocolate cake slice and the line Sweet heals.",
     href: "/work/xpressions-cafe",
     disciplines: ["Social creatives", "Food advertising", "Poster design"],
@@ -103,8 +103,8 @@ export const projects: Project[] = [
     tools: ["Adobe Photoshop"],
     deliverables: ["Dessert campaign posters", "Official monthly social sets", "Offer and app-download lockups"],
     gallery: [
-      { src: "/portfolio/xpressions/sweet-heals.webp", alt: "Xpressions Café poster reading Sweet heals, A moment of comfort, with café address and phone number.", width: 1080, height: 1350 },
-      { src: "/portfolio/xpressions/march-set.webp", alt: "Yellow comic-style Xpressions Café poster for a Nutella cheesecake, headlined Bite Boom.", width: 1080, height: 1350 },
+      { src: "/assets/projects/xpressions/sweet-heals.webp", alt: "Xpressions Café poster reading Sweet heals, A moment of comfort, with café address and phone number.", width: 1080, height: 1350 },
+      { src: "/assets/projects/xpressions/march-set.webp", alt: "Yellow comic-style Xpressions Café poster for a Nutella cheesecake, headlined Bite Boom.", width: 1080, height: 1350 },
     ],
   },
   {
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     category: "Branding",
     description: "Identity and announcement poster for an entrepreneurial summit by the Rotaract Club of East Coast Chennai.",
     year: "2026",
-    coverImage: "/portfolio/horizon/poster.webp",
+    coverImage: "/assets/projects/horizon/poster.webp",
     coverAlt: "Horizon summit poster with a gold skyline, dated 24 January 2026, presented by the Rotaract Club of East Coast Chennai.",
     href: "/work/horizon-summit",
     disciplines: ["Identity", "Event poster", "Campaign design"],
@@ -130,8 +130,8 @@ export const projects: Project[] = [
     tools: ["Adobe Photoshop"],
     deliverables: ["Horizon wordmark", "Stay-tuned announcement poster", "Alternate poster explorations in the source folder"],
     gallery: [
-      { src: "/portfolio/horizon/poster.webp", alt: "Horizon entrepreneurial summit poster presented by the Rotaract Club of East Coast Chennai for 24 January 2026.", width: 1080, height: 1920 },
-      { src: "/portfolio/horizon/logo.webp", alt: "White distressed Horizon wordmark with the line An Entrepreneurial Summit.", width: 1600, height: 533 },
+      { src: "/assets/projects/horizon/poster.webp", alt: "Horizon entrepreneurial summit poster presented by the Rotaract Club of East Coast Chennai for 24 January 2026.", width: 1080, height: 1920 },
+      { src: "/assets/projects/horizon/logo.webp", alt: "White distressed Horizon wordmark with the line An Entrepreneurial Summit.", width: 1600, height: 533 },
     ],
   },
   {
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     title: "District 3233 campaigns",
     category: "Campaigns",
     description: "Social campaign art for Rotary International District 3233, including the Relationship Status series.",
-    coverImage: "/portfolio/rotaract/relationship-status.webp",
+    coverImage: "/assets/projects/rotaract/relationship-status.webp",
     coverAlt: "Relationship Status campaign poster for Rotaract District 3233, with five people facing a pink city skyline.",
     href: "/work/rid-3233-campaigns",
     disciplines: ["Social campaign", "Illustration", "District communication"],
@@ -156,7 +156,7 @@ export const projects: Project[] = [
     deliverables: ["Relationship Status campaign poster", "Further district social posts in the RID 3233 folder"],
     links: [{ label: "Rotaract club Instagram", href: "https://www.instagram.com/rac_psvpec/" }],
     gallery: [
-      { src: "/portfolio/rotaract/relationship-status.webp", alt: "Relationship Status ft. Rotaract poster for District 3233.", width: 1080, height: 1350 },
+      { src: "/assets/projects/rotaract/relationship-status.webp", alt: "Relationship Status ft. Rotaract poster for District 3233.", width: 1080, height: 1350 },
     ],
   },
   {
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     category: "Graphic Design",
     description: "A services poster for Mitbots, made during a design internship.",
     year: "2026",
-    coverImage: "/portfolio/mitbots/services.webp",
+    coverImage: "/assets/projects/mitbots/services.webp",
     coverAlt: "Mitbots services poster listing software development, UI/UX design and web applications.",
     href: "/work/mitbots",
     disciplines: ["Internship", "Services poster", "Brand layout"],
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     tools: ["Adobe Photoshop"],
     deliverables: ["Services poster"],
     gallery: [
-      { src: "/portfolio/mitbots/services.webp", alt: "Mitbots services poster with three offering icons and contact details.", width: 1080, height: 1350 },
+      { src: "/assets/projects/mitbots/services.webp", alt: "Mitbots services poster with three offering icons and contact details.", width: 1080, height: 1350 },
     ],
   },
   {
@@ -189,7 +189,7 @@ export const projects: Project[] = [
     title: "Fifth Angle Realtors",
     category: "Branding",
     description: "A geometric identity for a real-estate name, built as vector logo artwork.",
-    coverImage: "/portfolio/fifth-angle/logo.webp",
+    coverImage: "/assets/projects/fifth-angle/logo.webp",
     coverAlt: "Fifth Angle Realtors logo: four orange bars converging toward a dark vertical stroke.",
     href: "/work/fifth-angle-realtors",
     disciplines: ["Logo", "Identity"],
@@ -205,7 +205,7 @@ export const projects: Project[] = [
     tools: ["Adobe Illustrator"],
     deliverables: ["Primary logo", "Curve explorations", "Print PDF export"],
     gallery: [
-      { src: "/portfolio/fifth-angle/logo.webp", alt: "Fifth Angle Realtors primary logo on black.", width: 1600, height: 534 },
+      { src: "/assets/projects/fifth-angle/logo.webp", alt: "Fifth Angle Realtors primary logo on black.", width: 1600, height: 534 },
     ],
   },
   {
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     title: "Shade Studios",
     category: "Branding",
     description: "The studio’s own crescent mark and wordmarks.",
-    coverImage: "/portfolio/shade-studios/crescent.webp",
+    coverImage: "/assets/projects/shade-studios/crescent.webp",
     coverAlt: "Shade Studios logo: a gold crescent beside the words Shade studios and a gold period.",
     href: "/work/shade-studios-identity",
     disciplines: ["Identity", "Wordmark"],
@@ -229,8 +229,8 @@ export const projects: Project[] = [
     tools: ["Adobe Illustrator"],
     deliverables: ["Crescent lockup", "Stencil wordmark"],
     gallery: [
-      { src: "/portfolio/shade-studios/crescent.webp", alt: "Gold crescent Shade Studios lockup on black.", width: 1254, height: 1254 },
-      { src: "/portfolio/shade-studios/wordmark.webp", alt: "Stencil capital wordmark reading SHADE STUDIOS.", width: 500, height: 500 },
+      { src: "/assets/projects/shade-studios/crescent.webp", alt: "Gold crescent Shade Studios lockup on black.", width: 1254, height: 1254 },
+      { src: "/assets/projects/shade-studios/wordmark.webp", alt: "Stencil capital wordmark reading SHADE STUDIOS.", width: 500, height: 500 },
     ],
   },
   {
@@ -238,7 +238,7 @@ export const projects: Project[] = [
     title: "Helix",
     category: "UI/UX Design",
     description: "An adaptive routine builder in development, with a logo, interface studies and a written product definition.",
-    coverImage: "/portfolio/helix/interface.webp",
+    coverImage: "/assets/projects/helix/interface.webp",
     coverAlt: "Dark Helix interface with a conversation on the left and a timeline planner on the right.",
     href: "/work/helix",
     disciplines: ["Product interface", "Logo", "Systems"],
@@ -254,9 +254,9 @@ export const projects: Project[] = [
     tools: ["Figma"],
     deliverables: ["Helix monogram", "Foundational interface study", "High-fidelity planner screen", "Product definition and project report"],
     gallery: [
-      { src: "/portfolio/helix/interface.webp", alt: "Helix high-fidelity screen: chat with Helix and a timeline card for a study session.", width: 1600, height: 741 },
-      { src: "/portfolio/helix/logo.webp", alt: "Helix logo, a blue helix forming an H inside a circle.", width: 1254, height: 1254 },
-      { src: "/portfolio/helix/foundation.webp", alt: "Earlier Helix interface study.", width: 922, height: 580 },
+      { src: "/assets/projects/helix/interface.webp", alt: "Helix high-fidelity screen: chat with Helix and a timeline card for a study session.", width: 1600, height: 741 },
+      { src: "/assets/projects/helix/logo.webp", alt: "Helix logo, a blue helix forming an H inside a circle.", width: 1254, height: 1254 },
+      { src: "/assets/projects/helix/foundation.webp", alt: "Earlier Helix interface study.", width: 922, height: 580 },
     ],
   },
   {
@@ -264,7 +264,7 @@ export const projects: Project[] = [
     title: "WhatsApp Professionals",
     category: "UI/UX Design",
     description: "A concept for role, permission and task flows inside a familiar WhatsApp-style interface.",
-    coverImage: "/portfolio/whatsapp/roles.webp",
+    coverImage: "/assets/projects/whatsapp/roles.webp",
     coverAlt: "Concept screen for group permissions, text settings and a role colour control.",
     href: "/work/whatsapp-professionals",
     disciplines: ["UX concept", "Permissions", "Task flows"],
@@ -280,8 +280,8 @@ export const projects: Project[] = [
     tools: ["Figma"],
     deliverables: ["Home and chat-list frame", "Group permission and role-colour frame", "Additional task and role frames in the source folder"],
     gallery: [
-      { src: "/portfolio/whatsapp/roles.webp", alt: "WhatsApp-style group permissions concept with membership toggles and a role colour.", width: 207, height: 468 },
-      { src: "/portfolio/whatsapp/home.webp", alt: "WhatsApp-style home frame with chat rows and two added action buttons.", width: 207, height: 462 },
+      { src: "/assets/projects/whatsapp/roles.webp", alt: "WhatsApp-style group permissions concept with membership toggles and a role colour.", width: 207, height: 468 },
+      { src: "/assets/projects/whatsapp/home.webp", alt: "WhatsApp-style home frame with chat rows and two added action buttons.", width: 207, height: 462 },
     ],
   },
   {
@@ -289,7 +289,7 @@ export const projects: Project[] = [
     title: "The Memory Well",
     category: "Digital Art",
     description: "A personal digital-art identity: an abstract gallery and a circular studio mark.",
-    coverImage: "/portfolio/memory-well/mark.webp",
+    coverImage: "/assets/projects/memory-well/mark.webp",
     coverAlt: "Circular illustration of a cloaked figure holding a well that pours colour, and a paintbrush.",
     href: "/work/the-memory-well",
     disciplines: ["Digital art", "Gallery identity"],
@@ -306,7 +306,7 @@ export const projects: Project[] = [
     deliverables: ["Gallery mark", "Public gallery profile"],
     links: [{ label: "The Memory Well on Instagram", href: "https://www.instagram.com/thememorywell/" }],
     gallery: [
-      { src: "/portfolio/memory-well/mark.webp", alt: "The Memory Well circular mark.", width: 1024, height: 1024 },
+      { src: "/assets/projects/memory-well/mark.webp", alt: "The Memory Well circular mark.", width: 1024, height: 1024 },
     ],
   },
 ];
