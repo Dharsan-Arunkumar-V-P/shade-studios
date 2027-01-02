@@ -17,7 +17,7 @@ export function BrandLogo({
       className={className}
       height={308}
       loading={loading}
-      src="/brand/ss_logo_transparent.png"
+      src="/assets/brand/logo.png"
       unoptimized
       width={1785}
     />
